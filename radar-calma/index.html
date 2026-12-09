@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Radar de Calma — NeuroDivertidos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <h1>🛰️ Radar de Calma</h1>
+    <p class="sub">Un grounding suave 5-4-3-2-1. Observa a tu alrededor y marca lo que encuentres. Sin prisa, sin respuestas malas.</p>
+    <div class="topbar">
+      <div class="pill">Paso: <span id="stepNum">1</span>/5</div>
+      <div class="pill">Hallazgos: <span id="found">0</span></div>
+      <div class="pill">Modo: <span id="modeLabel">Calma</span></div>
+    </div>
+    <div class="controls">
+      <button class="btn secondary" id="calmBtn" aria-pressed="true">🫧 Calma: ON</button>
+      <button class="btn secondary" id="pauseBtn" aria-pressed="false">⏸ Pausa</button>
+      <button class="btn secondary" id="audioBtn" aria-pressed="false">🔇 Audio: OFF</button>
+      <button class="btn secondary" id="resetBtn">🔄 Reiniciar</button>
+    </div>
+    <div class="area">
+      <div class="sense-card">
+        <div class="sense-icon" id="senseIcon">👀</div>
+        <h2 id="senseTitle">Mira</h2>
+        <p class="big" id="sensePrompt">Encuentra 5 cosas que puedas ver.</p>
+        <div class="counter-row">
+          <div class="dots" id="dots"></div>
+          <div class="count-big"><span id="stepCount">0</span> / <span id="stepTarget">5</span></div>
+        </div>
+        <div class="choices" id="choices"></div>
+        <button class="btn main" id="foundBtn">✨ Encontré una</button>
+        <div class="feedback" id="feedback" aria-live="polite"></div>
+      </div>
+    </div>
+  </main>
+  <script>window.ND_GAME={id:'radar-calma',name:'Radar de Calma',how:'Grounding 5-4-3-2-1: encuentra cosas que ves, tocas, oyes, hueles y saboreas. Marca a tu ritmo.',controls:'Toca “Encontré una” o usa Enter/Espacio. P pausa. 1-5 elige opciones.',objectives:['Sentirte más presente y calmado','Ganar puntos para tu Slime'],tips:['No hay respuestas malas','Si no encuentras algo, puedes imaginarlo o pasar suave','Puedes pausar cuando quieras']};</script>
+  <script src="../shared/slime-rewards.js"></script>
+  <script src="../shared/game-shell.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

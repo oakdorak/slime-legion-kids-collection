@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orquesta de Slimes — NeuroDivertidos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="app">
+    <h1>🎵 Orquesta de Slimes</h1>
+    <p class="sub">Toca las notas para crear una melodía Lydian suave. Cada slime canta una nota. Sin errores, solo exploración.</p>
+    <div class="topbar">
+      <div class="pill">Notas tocadas: <span id="count">0</span></div>
+      <div class="pill">Secuencias: <span id="seq">0</span></div>
+      <div class="pill">Audio: <span id="audioState">apagado</span></div>
+    </div>
+    <div class="controls">
+      <button class="btn secondary" id="audioBtn" aria-pressed="false">🔇 Audio: OFF</button>
+      <button class="btn secondary" id="calmBtn" aria-pressed="true">🫧 Calma: ON</button>
+      <button class="btn secondary" id="pauseBtn" aria-pressed="false">⏸ Pausa</button>
+      <button class="btn secondary" id="clearBtn">🧼 Limpiar</button>
+    </div>
+    <div class="area">
+      <div class="pads" id="pads"></div>
+      <div class="trail" id="trail" aria-label="Secuencia"></div>
+      <div class="feedback" id="feedback" aria-live="polite"></div>
+    </div>
+  </main>
+
+  <script>window.ND_GAME={id:"orquesta-slimes",name:"Orquesta de Slimes",how:"Toca slimes/notas para crear melod\u00eda Lydian suave. Sin errores.",controls:"Clic en pads o teclas 1-7. Bot\u00f3n Audio activa sonido. P pausa.",objectives:['Practica con calma','Gana puntos para tu Slime'],tips:['Puedes pausar cuando quieras','Si algo se siente intenso, usa Calma/Pausa','No hay castigo: puedes intentarlo suave']};</script>
+  <script src="../shared/slime-rewards.js"></script>
+  <script src="../shared/game-shell.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

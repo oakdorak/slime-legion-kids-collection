@@ -93,7 +93,8 @@ const SlimeRewards = {
   getSpritePath(charId, phaseKey) {
     const cid = charId || this.getCharacter();
     const pkey = phaseKey || this.getPhaseInfo().key;
-    return `../slime-evolution/sprites/${cid}_${pkey}.webp`;
+    const has = ['cherry','chiwish','diegoivan','emmaruth','robbit','yuya','totopo'].includes(cid);
+    return `../slime-evolution/sprites/${has ? cid : 'robbit'}_${pkey}.webp`;
   },
 
   awardPoints(pts, reason = '¡Desafío superado!') {
