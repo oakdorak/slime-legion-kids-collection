@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Taller de Rutinas — NeuroDivertidos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="app">
+    <h1>🧩 Taller de Rutinas</h1>
+    <p class="sub">Ordena los pasos de la rutina. No hay error malo: si un paso no va ahí, lo puedes mover con calma.</p>
+    <div class="topbar">
+      <div class="pill">Rutina: <span id="routineName"></span></div>
+      <div class="pill">Progreso: <span id="prog">0</span>/3</div>
+      <div class="pill">Modo: <span id="modeLabel">Calma</span></div>
+    </div>
+    <div class="controls">
+      <button class="btn secondary" id="calmBtn" aria-pressed="true">🫧 Calma: ON</button>
+      <button class="btn secondary" id="pauseBtn" aria-pressed="false">⏸ Pausa</button>
+      <button class="btn secondary" id="resetBtn">🔄 Mezclar</button>
+      <button class="btn" id="checkBtn">✅ Revisar</button>
+    </div>
+    <div class="area">
+      <p class="big">Toca un paso y luego usa ↑ ↓ para moverlo, o usa los botones.</p>
+      <ul id="list" class="rlist" aria-label="Pasos de la rutina"></ul>
+      <div class="feedback" id="feedback" aria-live="polite"></div>
+    </div>
+  </main>
+
+  <script>window.ND_GAME={id:"taller-rutinas",name:"Taller de Rutinas",how:"Ordena los pasos de una rutina diaria. Puedes mover pasos con calma.",controls:"Toca un paso y usa botones \u2191\u2193 o flechas. Enter revisa. P pausa.",objectives:['Practica con calma','Gana puntos para tu Slime'],tips:['Puedes pausar cuando quieras','Si algo se siente intenso, usa Calma/Pausa','No hay castigo: puedes intentarlo suave']};</script>
+  <script src="../shared/slime-rewards.js"></script>
+  <script src="../shared/game-shell.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

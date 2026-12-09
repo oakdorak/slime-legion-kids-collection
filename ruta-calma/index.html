@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ruta de Calma — NeuroDivertidos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="app">
+    <h1>🌬️ Ruta de Calma</h1>
+    <p class="sub">Ayuda al slime a avanzar por el camino. <strong>Mantén</strong> para inhalar y avanzar, <strong>suelta</strong> para exhalar y descansar.</p>
+    <div class="topbar">
+      <div class="pill">Progreso: <span id="prog">0</span>%</div>
+      <div class="pill">Fase: <span id="phase">Listo</span></div>
+      <div class="pill">Modo: <span id="modeLabel">Calma</span></div>
+    </div>
+    <div class="controls">
+      <button class="btn secondary" id="calmBtn" aria-pressed="true">🫧 Calma: ON</button>
+      <button class="btn secondary" id="pauseBtn" aria-pressed="false">⏸ Pausa</button>
+      <button class="btn secondary" id="resetBtn">🔄 Reiniciar</button>
+    </div>
+    <div class="area">
+      <div class="track" aria-label="Camino de calma">
+        <div class="track-fill" id="fill"></div>
+        <div class="slime" id="slime">🫧</div>
+        <div class="goal">🏡</div>
+      </div>
+      <div class="breath center">
+        <div id="breathCircle" class="circle">mantén</div>
+        <p class="big" id="instruction">Mantén el botón (o espacio) para inhalar y avanzar suave.</p>
+        <button class="btn kiki" id="holdBtn" style="min-width:220px;font-size:1.2rem">Mantener para respirar</button>
+        <div class="feedback" id="feedback" aria-live="polite"></div>
+      </div>
+    </div>
+  </main>
+
+  <script>window.ND_GAME={id:"ruta-calma",name:"Ruta de Calma",how:"Mant\u00e9n para inhalar y avanzar, suelta para exhalar. Llega a la casita sin prisa.",controls:"Mant\u00e9n bot\u00f3n/Space para avanzar; suelta para descansar. P pausa.",objectives:['Practica con calma','Gana puntos para tu Slime'],tips:['Puedes pausar cuando quieras','Si algo se siente intenso, usa Calma/Pausa','No hay castigo: puedes intentarlo suave']};</script>
+  <script src="../shared/slime-rewards.js"></script>
+  <script src="../shared/game-shell.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

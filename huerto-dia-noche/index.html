@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Huerto Día/Noche — NeuroDivertidos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="app">
+    <h1>🌙 Huerto Día/Noche</h1>
+    <p class="sub">Modo constructor calmo: de día plantas, de noche tu huerto crece. Sin combate, sin prisa.</p>
+    <div class="topbar">
+      <div class="pill">Momento: <span id="phase">Día</span></div>
+      <div class="pill">Semillas: <span id="seeds">3</span></div>
+      <div class="pill">Crecimiento: <span id="growth">0</span>/3</div>
+    </div>
+    <div class="controls">
+      <button class="btn secondary" id="calmBtn" aria-pressed="true">🫧 Calma: ON</button>
+      <button class="btn secondary" id="pauseBtn" aria-pressed="false">⏸ Pausa</button>
+      <button class="btn secondary" id="nightBtn">🌙 Pasar a noche</button>
+      <button class="btn" id="plantBtn">🌱 Plantar (1 semilla)</button>
+    </div>
+    <div class="area">
+      <div class="garden" id="garden" aria-label="Huerto de 6 espacios"></div>
+      <div class="feedback" id="feedback" aria-live="polite"></div>
+    </div>
+  </main>
+
+  <script>window.ND_GAME={id:"huerto-dia-noche",name:"Huerto D\u00eda/Noche",how:"De d\u00eda planta semillas; de noche observa c\u00f3mo crecen. Sin combate.",controls:"Clic en parcela y \u201cPlantar\u201d. N pasa a noche. Flechas mueven selecci\u00f3n, Enter planta, P pausa.",objectives:['Practica con calma','Gana puntos para tu Slime'],tips:['Puedes pausar cuando quieras','Si algo se siente intenso, usa Calma/Pausa','No hay castigo: puedes intentarlo suave']};</script>
+  <script src="../shared/slime-rewards.js"></script>
+  <script src="../shared/game-shell.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

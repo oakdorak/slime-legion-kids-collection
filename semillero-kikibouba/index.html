@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Semillero Kiki/Bouba — NeuroDivertidos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="app">
+    <h1>🌱 Semillero Kiki/Bouba</h1>
+    <p class="sub">Mira la semilla y elige si se siente <strong>Kiki</strong> (puntiaguda/cálida) o <strong>Bouba</strong> (redondita/fría). Sin prisa.</p>
+    <div class="topbar">
+      <div class="pill">Ronda: <span id="round">1</span>/5</div>
+      <div class="pill">Aciertos suaves: <span id="score">0</span></div>
+      <div class="pill">Modo: <span id="modeLabel">Calma</span></div>
+    </div>
+    <div class="controls">
+      <button class="btn secondary" id="calmBtn" aria-pressed="true">🫧 Calma: ON</button>
+      <button class="btn secondary" id="pauseBtn" aria-pressed="false">⏸ Pausa</button>
+      <button class="btn secondary" id="newBtn">🔄 Nueva ronda</button>
+    </div>
+    <div class="area center">
+      <div id="seed" style="width:180px;height:180px;margin:10px auto;"></div>
+      <p class="big" id="prompt">¿Esta semilla se siente Kiki o Bouba?</p>
+      <div class="controls" style="justify-content:center">
+        <button class="btn kiki" id="kikiBtn">⚡ Kiki (puntiaguda)</button>
+        <button class="btn bouba" id="boubaBtn">🫧 Bouba (redondita)</button>
+      </div>
+      <div class="feedback" id="feedback" aria-live="polite"></div>
+    </div>
+  </main>
+
+  <script>window.ND_GAME={id:"semillero-kikibouba",name:"Semillero Kiki/Bouba",how:"Mira la semilla y elige Kiki (puntiaguda/c\u00e1lida) o Bouba (redondita/fr\u00eda). 5 rondas suaves.",controls:"Clic/tap en Kiki o Bouba. Teclas 1=Kiki, 2=Bouba, P=pausa.",objectives:['Practica con calma','Gana puntos para tu Slime'],tips:['Puedes pausar cuando quieras','Si algo se siente intenso, usa Calma/Pausa','No hay castigo: puedes intentarlo suave']};</script>
+  <script src="../shared/slime-rewards.js"></script>
+  <script src="../shared/game-shell.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
