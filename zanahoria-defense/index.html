@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="description" content="Zanahoria Defense - Tower defense híbrido con construcción/base, día/noche, para mentes neurodivergentes (TEA/TDAH)">
+<title>Zanahoria Defense — Slime Legion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#231f24;--panel:#2d2730;--accent:#896ab0;--gold:#9b8e6c;--text:#e3e0a4;--sage:#a8b28a;--danger:#c06060;--sky-day:#3a5a6a;--sky-night:#14121a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;overflow:hidden}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--text);outline-offset:2px}
+#topbar{width:100%;max-width:980px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px 12px;background:linear-gradient(to bottom,rgba(35,31,36,.98),rgba(35,31,36,.7));z-index:5}
+.stat{background:var(--panel);border:1px solid rgba(137,106,176,.5);border-radius:10px;padding:6px 10px;font-size:.9rem}
+.stat b{color:var(--sage)}
+#controls{display:flex;flex-wrap:wrap;gap:6px}
+.btn{background:var(--accent);color:#fff;border:none;border-radius:10px;padding:8px 10px;cursor:pointer;font-weight:600;font-size:.85rem}
+.btn.secondary{background:#3a3340;color:var(--text);border:1px solid rgba(137,106,176,.5)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+#wrap{position:relative;width:100%;max-width:980px;aspect-ratio:16/10;max-height:70vh}
+canvas{width:100%;height:100%;display:block;background:linear-gradient(var(--sky-day), #2b3e36);border:2px solid rgba(137,106,176,.5);border-radius:14px}
+#overlayMsg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;font-size:1.6rem;font-weight:800;text-align:center;text-shadow:0 0 18px #000;padding:20px}
+#bottombar{width:100%;max-width:980px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:8px 12px}
+#buildMenu{display:flex;flex-wrap:wrap;gap:6px}
+.card{background:var(--panel);border:2px solid rgba(137,106,176,.4);border-radius:12px;padding:8px 10px;cursor:pointer;min-width:150px;text-align:left;color:var(--text)}
+.card.selected{border-color:var(--sage);box-shadow:0 0 12px rgba(168,178,138,.4)}
+.card small{color:var(--gold);display:block}
+#panelRight{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+label.toggle{display:flex;align-items:center;gap:6px;background:var(--panel);border:1px solid rgba(137,106,176,.4);padding:6px 8px;border-radius:10px;font-size:.85rem}
+#help{max-width:980px;padding:4px 12px 10px;color:var(--gold);font-size:.85rem;line-height:1.4}
+#splash{position:fixed;inset:0;background:rgba(35,31,36,.97);z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+#splash h1{color:var(--accent);font-size:2rem;margin-bottom:.4rem}
+#splash p{max-width:520px;color:var(--text);line-height:1.5;margin:.25rem 0}
+.pill{display:inline-block;margin:4px;padding:4px 8px;border:1px solid var(--gold);border-radius:999px;color:var(--gold);font-size:.8rem}
+#startBtn{margin-top:14px;padding:12px 22px;font-size:1rem}
+
+#breathOverlay{position:fixed;inset:0;background:rgba(35,31,36,.96);z-index:60;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+#breathCircle{width:140px;height:140px;border-radius:50%;border:4px solid var(--sage);box-shadow:0 0 30px rgba(168,178,138,.4);margin:16px;transform:scale(0.85);transition:transform 1s ease}
+#breathPhase{font-size:2rem;font-weight:800;color:var(--sage)}
+#breathCount{font-size:1.2rem;color:var(--gold);margin-top:6px}
+#breathInfo{color:var(--text);max-width:420px;line-height:1.5}
+
+.hidden{display:none !important}
+</style>
+</head>
+<body>
+
+<div id="breathOverlay" role="dialog" aria-label="Respiración entre oleadas">
+  <div style="font-size:2.5rem">🌿</div>
+  <h2 style="color:var(--accent);margin:6px 0">Pausa de calma</h2>
+  <p id="breathInfo">3 ciclos breves para regular antes de construir. (4-4-6)</p>
+  <div id="breathCircle"></div>
+  <div id="breathPhase">INHALA</div>
+  <div id="breathCount">4</div>
+  <button id="skipBreathBtn" class="btn secondary" style="margin-top:14px">Continuar</button>
+</div>
+
+<div id="splash" role="dialog" aria-label="Inicio">
+  <div style="font-size:3rem">🥕🛡️</div>
+  <h1>Zanahoria Defense</h1>
+  <p>Defiende el huerto de la Slime Legion. <b>Día:</b> construye y mejora con calma (puedes pausar). <b>Noche:</b> oleadas claras y telegraphiadas.</p>
+  <p><span class="pill">Ciclo día/noche</span><span class="pill">Pausa y velocidad</span><span class="pill">Modo calma</span><span class="pill">Teclado accesible</span></p>
+  <p style="color:var(--gold)">Controles: clic/tap para colocar. 1/2/3 torres, Espacio pausar, N iniciar noche, R reintentar oleada.</p>
+  <button id="startBtn" class="btn" aria-label="Comenzar">Comenzar</button>
+</div>
+
+<div id="topbar" aria-label="Estado del juego">
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <div class="stat" id="statDay">Día 1 — Construcción</div>
+    <div class="stat">Huerto: <b id="hp">20</b></div>
+    <div class="stat">Semillas: <b id="seeds">120</b></div>
+    <div class="stat">Oleada: <b id="wave">0</b></div>
+  </div>
+  <div id="controls">
+    <button id="pauseBtn" class="btn secondary" aria-label="Pausar o reanudar (Espacio)">⏯ Pausa</button>
+    <button id="speedBtn" class="btn secondary" aria-label="Cambiar velocidad">Velocidad 1×</button>
+    <button id="nightBtn" class="btn" aria-label="Iniciar noche (N)">🌙 Iniciar noche</button>
+    <button id="retryBtn" class="btn secondary hidden" aria-label="Reintentar oleada (R)">Reintentar oleada</button>
+    <button id="saveBtn" class="btn secondary" aria-label="Guardar">Guardar</button>
+  </div>
+</div>
+
+<div id="wrap">
+  <canvas id="game" width="960" height="600" aria-label="Mapa del huerto" role="img"></canvas>
+  <div id="overlayMsg"></div>
+</div>
+
+<div id="bottombar">
+  <div id="buildMenu" aria-label="Construcción">
+    <button class="card selected" data-build="blob" id="card-blob">
+      <b>1. Slime Blob</b><small>Disparo rápido · 40 semillas</small><small>Rango corto, ideal cerca del camino</small>
+    </button>
+    <button class="card" data-build="piku" id="card-piku">
+      <b>2. Slime Pikuniku</b><small>Ralentiza · 60 semillas</small><small>Da control y calma la oleada</small>
+    </button>
+    <button class="card" data-build="wall" id="card-wall">
+      <b>3. Muro de Hojas</b><small>Bloquea un paso · 25 semillas</small><small>Redirige por el camino marcado</small>
+    </button>
+  </div>
+  <div id="panelRight">
+    <label class="toggle"><input type="checkbox" id="calmToggle"> Modo calma</label>
+    <label class="toggle"><input type="checkbox" id="teleToggle" checked> Avisos claros</label>
+    <label class="toggle"><input type="checkbox" id="nightPauseToggle"> Pausa en oleada</label>
+    <label class="toggle"><input type="checkbox" id="breathToggle" checked> Respirar entre oleadas</label>
+    <label class="toggle"><input type="checkbox" id="lowFxToggle"> Menos efectos</label>
+    <label class="toggle"><input type="checkbox" id="audioToggle"> Sonido suave</label>
+    <button id="removeBtn" class="btn secondary" aria-label="Modo quitar">Quitar</button>
+    <button id="resetSaveBtn" class="btn secondary" aria-label="Borrar progreso">Borrar progreso</button>
+  </div>
+</div>
+<div id="help">Meta: que lleguen 0 sombras al huerto. 10 noches balanceadas: <b>rápidas</b> y <b>lentas/tanque</b>, con recompensas y consejo por oleada. Modo calma reduce vida/velocidad y da más espacio. Pausa, respiración y reintento suave disponibles.</div>
+
+<script>
+(() => {
+  const canvas = document.getElementById('game');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  const TILE = 40, COLS = 24, ROWS = 15;
+
+  // Path (grid cells) - a clear winding path
+  const pathCells = [
+    [0,7],[1,7],[2,7],[3,7],[4,7],[5,7],[6,7],[6,6],[6,5],[6,4],[6,3],[7,3],[8,3],[9,3],[10,3],[11,3],[12,3],[12,4],[12,5],[12,6],[12,7],[12,8],[12,9],[12,10],[12,11],[13,11],[14,11],[15,11],[16,11],[17,11],[18,11],[18,10],[18,9],[18,8],[18,7],[19,7],[20,7],[21,7],[22,7],[23,7]
+  ];
+  const pathSet = new Set(pathCells.map(p=>p[0]+','+p[1]));
+  const pathPx = pathCells.map(([c,r])=>({x:c*TILE+TILE/2,y:r*TILE+TILE/2,c,r}));
+
+  const BUILD = {
+    blob: {name:'Slime Blob', cost:40, range:110, dmg:8, rate:0.8, slow:0, color:'#896ab0', emoji:'🟣'},
+    piku: {name:'Slime Pikuniku', cost:60, range:120, dmg:3, rate:1.1, slow:0.45, color:'#a8b28a', emoji:'🟢'},
+    wall: {name:'Muro de Hojas', cost:25, range:0, dmg:0, rate:0, slow:0, color:'#9b8e6c', emoji:'🧱'}
+  };
+
+  let state;
+  const SAVE_KEY='zanahoria_defense_v1';
+  function baseState(){
+    return { day:1,hp:20,seeds:120,wave:0, phase:'build', paused:false, speedIdx:1, speeds:[0.5,1,1.5,2],
+      calm:false, tele:true, nightPause:false, breathBreak:true, lowFx:false, audio:false,
+      towers:[], enemies:[], shots:[], particles:[], selected:'blob', remove:false,
+      spawnQueue:[], spawnTimer:0, teleTimer:0, msg:'', msgT:0, rewardGiven:false, lastTime:0, currentReward:null };
+  }
+  function freshState(keepDay){
+    if(!keepDay) return baseState();
+    const b=baseState();
+    return Object.assign(b,{day:state.day,hp:Math.max(state.hp,10),seeds:state.seeds,wave:state.wave,towers:state.towers,
+      calm:state.calm,tele:state.tele,nightPause:state.nightPause,breathBreak:state.breathBreak,lowFx:state.lowFx,speedIdx:state.speedIdx,selected:state.selected});
+  }
+  function saveGame(){
+    try{ const s={day:state.day,hp:state.hp,seeds:state.seeds,wave:state.wave,towers:state.towers,calm:state.calm,tele:state.tele,nightPause:state.nightPause,breathBreak:state.breathBreak,lowFx:state.lowFx,audio:!!state.audio,speedIdx:state.speedIdx};
+      localStorage.setItem(SAVE_KEY, JSON.stringify(s)); }catch(e){}
+  }
+  function loadGame(){
+    try{ const raw=localStorage.getItem(SAVE_KEY); if(!raw) return false; const s=JSON.parse(raw); const b=baseState();
+      Object.assign(b,s,{phase:'build',paused:false,enemies:[],shots:[],particles:[],spawnQueue:[],spawnTimer:0,teleTimer:0,msg:'Progreso cargado',msgT:2,remove:false,currentReward:null});
+      state=b; return true; }catch(e){ return false; }
+  }
+  state = baseState();
+
+  const ui = {
+    hp: document.getElementById('hp'), seeds: document.getElementById('seeds'), wave: document.getElementById('wave'),
+    statDay: document.getElementById('statDay'), overlay: document.getElementById('overlayMsg'),
+    pauseBtn: document.getElementById('pauseBtn'), speedBtn: document.getElementById('speedBtn'),
+    nightBtn: document.getElementById('nightBtn'), retryBtn: document.getElementById('retryBtn'),
+    calm: document.getElementById('calmToggle'), tele: document.getElementById('teleToggle'), nightPause: document.getElementById('nightPauseToggle'), breath: document.getElementById('breathToggle'), lowFx: document.getElementById('lowFxToggle'), audio: document.getElementById('audioToggle'),
+    saveBtn: document.getElementById('saveBtn'), resetSaveBtn: document.getElementById('resetSaveBtn'),
+    breathOverlay: document.getElementById('breathOverlay'), breathPhase: document.getElementById('breathPhase'), breathCount: document.getElementById('breathCount'), breathCircle: document.getElementById('breathCircle'), skipBreathBtn: document.getElementById('skipBreathBtn'),
+    removeBtn: document.getElementById('removeBtn'), splash: document.getElementById('splash')
+  };
+
+  function showMsg(t,sec=2){ state.msg=t; state.msgT=sec; }
+  function updateUI(){
+    ui.hp.textContent=state.hp; ui.seeds.textContent=state.seeds; ui.wave.textContent=state.wave;
+    ui.statDay.textContent = `Día ${state.day} — ` + (state.phase==='build'?'Construcción': state.phase==='telegraph'?'Aviso de oleada': state.phase==='night'?'Defensa':'Fin');
+    ui.pauseBtn.textContent = state.paused?'▶ Reanudar':'⏯ Pausa';
+    ui.speedBtn.textContent = `Velocidad ${state.speeds[state.speedIdx]}×`;
+    ui.nightBtn.disabled = state.phase!=='build';
+    ui.retryBtn.classList.toggle('hidden', state.phase!=='lost');
+    ui.removeBtn.classList.toggle('selected', state.remove);
+  }
+
+  function canPlace(c,r){
+    if(c<0||c>=COLS||r<0||r>=ROWS) return false;
+    if(pathSet.has(c+','+r)) return false;
+    return !state.towers.some(t=>t.c===c&&t.r===r);
+  }
+  function place(c,r){
+    if(state.phase!=='build' && state.phase!=='night') return; // allow during night? better build in day
+    if(state.phase==='night') { showMsg('Construye en el día (pausa no disponible en oleada)',1.5); return; }
+    if(state.remove){
+      const i=state.towers.findIndex(t=>t.c===c&&t.r===r);
+      if(i>=0){ state.seeds += Math.floor(BUILD[state.towers[i].type].cost*0.5); state.towers.splice(i,1); showMsg('Reciclado (+50%)'); saveGame(); }
+      updateUI(); return;
+    }
+    const type=state.selected, def=BUILD[type];
+    if(state.seeds<def.cost){ showMsg('No hay semillas suficientes'); return; }
+    if(pathSet.has(c+','+r)) { showMsg('No puedes construir sobre el camino'); return; }
+    if(state.towers.some(t=>t.c===c&&t.r===r)) { showMsg('Ya hay algo ahí'); return; }
+    state.seeds-=def.cost;
+    state.towers.push({c,r,type,cd:0,x:c*TILE+TILE/2,y:r*TILE+TILE/2});
+    saveGame(); updateUI();
+  }
+
+  const WAVE_TABLE = [
+    null,
+    {groups:[{type:'sombra_rápida',count:3,hp:50,spd:62},{type:'sombra_lenta',count:1,hp:70,spd:34}], reward:{seeds:5, tip:'Usa tu velocidad para disminuir la de los enemigos.'}},
+    {groups:[{type:'sombra_rápida',count:5,hp:55,spd:66},{type:'sombra_lenta',count:2,hp:80,spd:33}], reward:{seeds:7, tip:'Pikuniku en giros ralentiza grupos.'}},
+    {groups:[{type:'sombra_rápida',count:6,hp:60,spd:70},{type:'sombra_lenta',count:2,hp:95,spd:32}], reward:{seeds:8, tip:'Coloca Blob cerca del camino para daño constante.'}},
+    {groups:[{type:'sombra_rápida',count:7,hp:66,spd:74},{type:'sombra_lenta',count:3,hp:105,spd:31}], reward:{seeds:9, tip:'Mezcla control y daño para oleadas mixtas.'}},
+    {groups:[{type:'sombra_rápida',count:8,hp:72,spd:78},{type:'sombra_lenta',count:3,hp:120,spd:30}], reward:{seeds:10, tip:'Refuerza antes del giro final al huerto.'}},
+    {groups:[{type:'sombra_rápida',count:9,hp:78,spd:82},{type:'sombra_lenta',count:4,hp:135,spd:29}], reward:{seeds:11, tip:'Las sombras lentas aguantan: concéntralas.'}},
+    {groups:[{type:'sombra_rápida',count:10,hp:84,spd:86},{type:'sombra_lenta',count:4,hp:150,spd:28}], reward:{seeds:12, tip:'En calma, prioriza control y respiración.'}},
+    {groups:[{type:'sombra_rápida',count:11,hp:90,spd:90},{type:'sombra_lenta',count:5,hp:165,spd:27}], reward:{seeds:13, tip:'Recicla y recoloca con pausa si lo necesitas.'}},
+    {groups:[{type:'sombra_rápida',count:12,hp:96,spd:94},{type:'sombra_lenta',count:5,hp:180,spd:26}], reward:{seeds:14, tip:'Dos Pikuniku pueden estabilizar la oleada.'}},
+    {groups:[{type:'sombra_rápida',count:13,hp:104,spd:98},{type:'sombra_lenta',count:6,hp:200,spd:25}], reward:{seeds:16, tip:'Última noche: calma, control y foco en la meta.'}},
+  ];
+  function wavePlan(n){
+    const base = WAVE_TABLE[n] || (()=>{
+      const k = Math.max(1, n-10);
+      return {groups:[{type:'sombra_rápida',count:13+k*2,hp:104+k*8,spd:98+k*2},{type:'sombra_lenta',count:6+k,hp:200+k*18,spd:Math.max(20,25-k)}], reward:{seeds:16+k*2, tip:'Sigue ajustando con calma.'}};
+    })();
+    const calm = state.calm;
+    const gap = calm ? 1.25 : 0.9;
+    const arr = [];
+    for(const g of base.groups){
+      for(let i=0;i<g.count;i++){
+        const hp = g.hp * (calm ? 0.9 : 1);
+        const spd = g.spd * (calm ? 0.78 : 1);
+        const bounty = g.type==='sombra_lenta' ? (8 + Math.floor(n/2)) : (5 + Math.floor(n/3));
+        arr.push({hp, max:hp, spd, baseSpd:spd, bounty, kind:g.type});
+      }
+    }
+    for(let i=arr.length-1;i>0;i--){ const j=(i*7+3)% (i+1); [arr[i],arr[j]]=[arr[j],arr[i]]; }
+    return {arr, gap, reward: base.reward};
+  }
+
+  function startNight(){
+    if(state.phase!=='build') return;
+    state.phase='telegraph'; state.teleTimer = state.tele? 3.8 : 0.6; state.wave++;
+    const plan=wavePlan(state.wave); state.spawnQueue=plan.arr; state.spawnGap=plan.gap; state.spawnTimer=0.5; state.rewardGiven=false; state.currentReward=plan.reward||{seeds:30+state.wave*10,tip:''};
+    const tip = state.currentReward.tip ? ' · Consejo: '+state.currentReward.tip : '';
+    const boss = (state.wave % 5 === 0);
+    if(boss) AudioFX.boss(); else AudioFX.waveStart();
+    showMsg((boss?'¡JEFE! ':'')+'Oleada '+state.wave+'/10 en camino…'+tip, state.teleTimer + 0.6);
+    updateUI();
+  }
+
+  function spawnEnemy(e){
+    state.enemies.push({i:0, x:pathPx[0].x, y:pathPx[0].y, hp:e.hp, max:e.max, spd:e.spd, baseSpd:e.baseSpd||e.spd, slowT:0, bounty:e.bounty, kind:e.kind||'sombra', alive:true});
+  }
+
+  let breathActive=false, breathStep=0, breathLeft=0, breathTimerId=null;
+  function stopBreath(){ breathActive=false; if(breathTimerId) clearInterval(breathTimerId); breathTimerId=null; ui.breathOverlay.style.display='none'; }
+  function startBreathBreak(onDone){
+    const phases=[{name:'INHALA',sec:4,scale:1.15,color:'#a8b28a'},{name:'SOSTÉN',sec:4,scale:1.15,color:'#896ab0'},{name:'EXHALA',sec:6,scale:0.85,color:'#5a9a8a'}];
+    breathActive=true; breathStep=0; ui.breathOverlay.style.display='flex';
+    let cycle=0, pi=0, left=phases[0].sec;
+    function render(){ const p=phases[pi]; ui.breathPhase.textContent=p.name; ui.breathPhase.style.color=p.color; ui.breathCount.textContent=left+' · ciclo '+(cycle+1)+'/3'; ui.breathCircle.style.borderColor=p.color; ui.breathCircle.style.transform='scale('+p.scale+')'; }
+    render();
+    breathTimerId=setInterval(()=>{ left--; if(left<=0){ pi++; if(pi>=phases.length){ pi=0; cycle++; if(cycle>=3){ stopBreath(); onDone&&onDone(); return; } } left=phases[pi].sec; } render(); },1000);
+    ui.skipBreathBtn.onclick=()=>{ stopBreath(); onDone&&onDone(); };
+  }
+  function endNight(win){
+    if(win){
+      const reward = state.currentReward || {seeds:30 + state.wave*10, tip:''};
+      const bonus = reward.seeds;
+      state.seeds += bonus; state.day++; state.phase='build';
+      const tip = reward.tip ? ' Consejo: '+reward.tip : '';
+      if(window.SlimeRewards){ try{ SlimeRewards.awardPoints(5, 'Oleada '+state.wave+' superada'); if(state.wave % 5 === 0) SlimeRewards.awardVictory('zanahoria-defense', 8); }catch(e){} }
+      showMsg('Huerto a salvo. +'+bonus+' semillas. +5 🧬'+tip,3.4);
+      saveGame();
+      if(state.breathBreak){ startBreathBreak(()=>{ showMsg('Listo: planifica el siguiente día con calma',2.2); updateUI(); }); }
+    } else {
+      state.phase='lost'; ui.retryBtn.classList.remove('hidden');
+      showMsg('Las sombras llegaron… Respira y reintenta la oleada',3);
+      saveGame();
+    }
+    state.enemies.length=0; state.spawnQueue.length=0; state.shots.length=0;
+    updateUI();
+  }
+
+  function retryWave(){
+    // restore hp partially and retry same wave number
+    state.hp = Math.max(10, state.hp); if(state.hp<=0) state.hp=10;
+    state.phase='build'; state.enemies.length=0; state.spawnQueue.length=0; state.shots.length=0;
+    state.wave = Math.max(0,state.wave-1); // will increment on startNight
+    ui.retryBtn.classList.add('hidden');
+    showMsg('Base lista. Ajusta tu defensa y reintenta.',2.2);
+    saveGame(); updateUI();
+  }
+
+  function damageBase(){
+    state.hp -= 1;
+    if(state.hp<=0){ state.hp=0; endNight(false); }
+    updateUI();
+  }
+
+  function dist(a,b){ const dx=a.x-b.x, dy=a.y-b.y; return Math.sqrt(dx*dx+dy*dy); }
+
+  function update(dt){
+    if(state.msgT>0) state.msgT-=dt;
+    if(state.paused || breathActive || state.phase==='lost' || state.phase==='won') return;
+    const spdMul = state.speeds[state.speedIdx];
+
+    if(state.phase==='telegraph'){
+      state.teleTimer -= dt;
+      if(state.teleTimer<=0){ state.phase='night'; showMsg('¡Defiende el huerto!',1.2); updateUI(); }
+      return;
+    }
+    if(state.phase!=='night') return;
+
+    // spawn
+    state.spawnTimer -= dt*spdMul;
+    while(state.spawnTimer<=0 && state.spawnQueue.length){
+      spawnEnemy(state.spawnQueue.shift());
+      state.spawnTimer += state.spawnGap;
+    }
+
+    // enemies move
+    for(const e of state.enemies){
+      if(!e.alive) continue;
+      if(e.slowT>0) e.slowT-=dt*spdMul; else e.spd=e.baseSpd;
+      const targetIdx = Math.min(e.i+1, pathPx.length-1);
+      const target = pathPx[targetIdx];
+      const dx=target.x-e.x, dy=target.y-e.y, d=Math.sqrt(dx*dx+dy*dy)||1;
+      const step = e.spd*dt*spdMul;
+      if(d<=step){ e.x=target.x; e.y=target.y; e.i=targetIdx; if(e.i>=pathPx.length-1){ e.alive=false; damageBase(); } }
+      else { e.x+=dx/d*step; e.y+=dy/d*step; }
+    }
+
+    // towers fire
+    for(const t of state.towers){
+      const def=BUILD[t.type]; if(def.dmg<=0) continue;
+      t.cd -= dt*spdMul;
+      if(t.cd<=0){
+        let target=null, best=-1;
+        for(const e of state.enemies){ if(!e.alive) continue; const d=dist(t,e); if(d<=def.range && e.i>best){best=e.i; target=e;} }
+        if(target){ t.cd=1/def.rate; state.shots.push({x:t.x,y:t.y,tx:target.x,ty:target.y,target,spd:420,dmg:def.dmg,slow:def.slow,color:def.color,life:0.25}); AudioFX.shoot(); }
+      }
+    }
+
+    // shots
+    for(const s of state.shots){
+      s.life-=dt*spdMul; if(!s.target||!s.target.alive) { s.life=-1; continue; }
+      const dx=s.target.x-s.x, dy=s.target.y-s.y, d=Math.sqrt(dx*dx+dy*dy)||1;
+      const step=s.spd*dt*spdMul;
+      if(d<=step || s.life<=0){
+        s.target.hp -= s.dmg;
+        if(s.slow>0){ s.target.slowT=1.2; s.target.spd = s.target.baseSpd*(1-s.slow); }
+        if(!state.lowFx) state.particles.push({x:s.target.x,y:s.target.y,life:0.3,color:s.color});
+        if(s.target.hp<=0 && s.target.alive){ s.target.alive=false; state.seeds += s.target.bounty; AudioFX.kill(); }
+        s.life=-1;
+      } else { s.x+=dx/d*step; s.y+=dy/d*step; }
+    }
+    state.shots = state.shots.filter(s=>s.life>0);
+
+    // particles
+    for(const p of state.particles) p.life-=dt*spdMul;
+    state.particles = state.particles.filter(p=>p.life>0);
+    // cleanup enemies
+    state.enemies = state.enemies.filter(e=>e.alive);
+
+    // win night
+    if(state.spawnQueue.length===0 && state.enemies.length===0 && state.hp>0){
+      endNight(true);
+    }
+    updateUI();
+  }
+
+  function draw(){
+    // background sky by phase
+    const night = (state.phase==='night' || state.phase==='telegraph');
+    const g=ctx.createLinearGradient(0,0,0,H);
+    if(night){ g.addColorStop(0,'#14121a'); g.addColorStop(1,'#2a2233'); }
+    else { g.addColorStop(0,'#3a5a6a'); g.addColorStop(1,'#2f4a3a'); }
+    ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+
+    // grid subtle
+    ctx.strokeStyle='rgba(227,224,164,0.05)'; ctx.lineWidth=1;
+    for(let c=0;c<=COLS;c++){ ctx.beginPath(); ctx.moveTo(c*TILE,0); ctx.lineTo(c*TILE,H); ctx.stroke(); }
+    for(let r=0;r<=ROWS;r++){ ctx.beginPath(); ctx.moveTo(0,r*TILE); ctx.lineTo(W,r*TILE); ctx.stroke(); }
+
+    // path
+    ctx.fillStyle = night? 'rgba(155,142,108,0.35)' : 'rgba(155,142,108,0.28)';
+    for(const [c,r] of pathCells){ ctx.fillRect(c*TILE+2,r*TILE+2,TILE-4,TILE-4); }
+    // base & spawn markers
+    const start=pathPx[0], end=pathPx[pathPx.length-1];
+    ctx.font='24px serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillText('🌑', start.x, start.y);
+    ctx.fillText('🥕', end.x, end.y);
+
+    // towers
+    for(const t of state.towers){
+      const def=BUILD[t.type];
+      ctx.fillStyle=def.color; ctx.globalAlpha=0.9;
+      ctx.beginPath(); ctx.arc(t.x,t.y,16,0,Math.PI*2); ctx.fill(); ctx.globalAlpha=1;
+      ctx.font='18px serif'; ctx.fillText(def.emoji, t.x, t.y+1);
+    }
+
+    // enemies
+    for(const e of state.enemies){
+      const slowTank = (e.kind==='sombra_lenta' || e.max>80);
+      ctx.fillStyle = slowTank ? '#6b4c7a' : '#503a5a';
+      ctx.beginPath(); ctx.arc(e.x,e.y, slowTank?14:12,0,Math.PI*2); ctx.fill();
+      ctx.font='16px serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+      ctx.fillText(slowTank?'🛡️':'🌫️', e.x, e.y+1);
+      // hp bar
+      ctx.fillStyle='#3a3340'; ctx.fillRect(e.x-14,e.y-22,28,4);
+      ctx.fillStyle= slowTank ? '#c06060' : '#a8b28a'; ctx.fillRect(e.x-14,e.y-22,28*Math.max(0,e.hp/e.max),4);
+    }
+
+    // shots
+    for(const s of state.shots){
+      ctx.strokeStyle=s.color; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(s.x,s.y); ctx.lineTo(s.x+(s.tx-s.x)*0.2,s.y+(s.ty-s.y)*0.2); ctx.stroke();
+    }
+    for(const p of state.particles){ ctx.globalAlpha=Math.max(0,p.life/0.3); ctx.fillStyle=p.color; ctx.beginPath(); ctx.arc(p.x,p.y,6,0,Math.PI*2); ctx.fill(); ctx.globalAlpha=1; }
+
+    // telegraph visual
+    if(state.phase==='telegraph'){
+      const pulse = 0.35 + 0.25*Math.sin(performance.now()/180);
+      ctx.strokeStyle = `rgba(168,178,138,${pulse})`; ctx.lineWidth=6; ctx.lineJoin='round'; ctx.beginPath();
+      ctx.moveTo(pathPx[0].x,pathPx[0].y); for(const p of pathPx) ctx.lineTo(p.x,p.y); ctx.stroke();
+      // direction arrows
+      ctx.fillStyle='rgba(227,224,164,0.8)'; ctx.font='16px serif'; ctx.textAlign='center';
+      for(let i=4;i<pathPx.length;i+=6){ ctx.fillText('›', pathPx[i].x, pathPx[i].y); }
+      ctx.fillStyle='rgba(0,0,0,0.18)'; ctx.fillRect(0,0,W,H);
+      ctx.fillStyle='#e3e0a4'; ctx.font='800 36px Outfit, sans-serif'; ctx.textAlign='center';
+      ctx.fillText(`¡Oleada ${state.wave}!`, W/2, H/2 - 10);
+      ctx.font='400 20px Outfit, sans-serif'; ctx.fillStyle='#a8b28a';
+      ctx.fillText(state.tele?`Se acerca en ${Math.ceil(state.teleTimer)}… (mira el camino)`:'Prepárate…', W/2, H/2 + 24);
+    }
+
+    ui.overlay.textContent = state.msgT>0 ? state.msg : (state.paused?'PAUSA':'');
+  }
+
+  function loop(ts){
+    if(!state.lastTime) state.lastTime=ts;
+    let dt=(ts-state.lastTime)/1000; state.lastTime=ts;
+    dt=Math.min(dt,0.05);
+    update(dt); draw();
+    requestAnimationFrame(loop);
+  }
+
+  // Neuro-safe audio (opt-in, soft Lydian cues). No audio unless user enabled.
+  const AudioFX = {
+    ctx: null, enabled: false, vol: 0.035,
+    scale: [261.63,293.66,329.63,369.99,392.00,440.00,493.88,523.25], // C Lydian
+    ensure(){ if(!this.enabled) return null; if(!this.ctx){ const AC=window.AudioContext||window.webkitAudioContext; if(!AC) return null; this.ctx=new AC(); } if(this.ctx.state==='suspended') this.ctx.resume().catch(()=>{}); return this.ctx; },
+    tone(freq, dur=0.12, type='sine', gain=this.vol, attack=0.02, release=0.08, when=0){
+      const ctx=this.ensure(); if(!ctx) return;
+      const o=ctx.createOscillator(); const g=ctx.createGain();
+      o.type=type; o.frequency.value=freq;
+      const t=ctx.currentTime+when;
+      g.gain.setValueAtTime(0.0001,t);
+      g.gain.linearRampToValueAtTime(gain,t+attack);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+dur+release);
+      o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t+dur+release+0.02);
+    },
+    note(i, dur=0.14, gain=this.vol){ const f=this.scale[((i%this.scale.length)+this.scale.length)%this.scale.length]; this.tone(f,dur,'sine',gain,0.02,0.1); },
+    shoot(){ if(state.lowFx) return; this.note(4,0.06,this.vol*0.35); },
+    kill(){ this.note(6,0.12,this.vol*0.7); this.note(8,0.16,this.vol*0.35); },
+    hit(){ this.tone(130.81,0.18,'sine',this.vol*0.8,0.01,0.2); },
+    waveStart(){ this.note(0,0.18,this.vol*0.8); this.note(2,0.18,this.vol*0.7); this.note(4,0.22,this.vol*0.6); },
+    boss(){ [0,2,4,6,8].forEach((n,i)=>this.note(n,0.22,this.vol*0.7,0.01,0.16)); },
+    win(){ [0,2,4,7].forEach((n,i)=>this.note(n,0.2,this.vol*0.8)); },
+    place(){ this.note(2,0.08,this.vol*0.5); }
+  };
+
+  // Input
+  function canvasPos(evt){
+    const rect=canvas.getBoundingClientRect();
+    const x=(evt.clientX-rect.left)*W/rect.width, y=(evt.clientY-rect.top)*H/rect.height;
+    return {c:Math.floor(x/TILE), r:Math.floor(y/TILE)};
+  }
+  canvas.addEventListener('click', (e)=>{ const p=canvasPos(e); place(p.c,p.r); });
+  canvas.addEventListener('mousemove', (e)=>{ /* hover future */ });
+
+  document.querySelectorAll('.card').forEach(btn=>{
+    btn.addEventListener('click',()=>selectBuild(btn.dataset.build));
+    btn.addEventListener('keydown',(e)=>{ if(!e.repeat && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); selectBuild(btn.dataset.build);} });
+  });
+  function selectBuild(t){ state.selected=t; state.remove=false; ui.removeBtn.classList.remove('selected'); document.querySelectorAll('.card').forEach(b=>b.classList.toggle('selected', b.dataset.build===t)); }
+  ui.removeBtn.addEventListener('click',()=>{ state.remove=!state.remove; ui.removeBtn.classList.toggle('selected',state.remove); if(state.remove) document.querySelectorAll('.card').forEach(b=>b.classList.remove('selected')); else selectBuild(state.selected); });
+
+  ui.pauseBtn.addEventListener('click',()=>{ if(state.phase==='build' || state.phase==='telegraph' || (state.phase==='night' && state.nightPause)){ state.paused=!state.paused; updateUI(); } else { showMsg('Pausa en oleada desactivada (actívala en opciones si la necesitas)',1.8);} });
+  ui.speedBtn.addEventListener('click',()=>{ state.speedIdx=(state.speedIdx+1)%state.speeds.length; updateUI(); });
+  ui.nightBtn.addEventListener('click', startNight);
+  ui.retryBtn.addEventListener('click', retryWave);
+  function syncToggles(){ ui.calm.checked=state.calm; ui.tele.checked=state.tele; ui.nightPause.checked=state.nightPause; ui.breath.checked=state.breathBreak; ui.lowFx.checked=state.lowFx; if(ui.audio){ ui.audio.checked=!!state.audio; AudioFX.enabled=!!state.audio; } }
+  ui.calm.addEventListener('change',()=>{ state.calm=ui.calm.checked; saveGame(); showMsg(state.calm?'Modo calma activado':'Modo normal'); });
+  ui.tele.addEventListener('change',()=>{ state.tele=ui.tele.checked; saveGame(); });
+  ui.nightPause.addEventListener('change',()=>{ state.nightPause=ui.nightPause.checked; saveGame(); showMsg(state.nightPause?'Pausa permitida en oleada':'Pausa en oleada desactivada'); });
+  ui.breath.addEventListener('change',()=>{ state.breathBreak=ui.breath.checked; saveGame(); });
+  ui.lowFx.addEventListener('change',()=>{ state.lowFx=ui.lowFx.checked; saveGame(); });
+  if(ui.audio){ ui.audio.addEventListener('change',()=>{ AudioFX.enabled=ui.audio.checked; if(AudioFX.enabled) AudioFX.ensure(); saveGame(); }); }
+  ui.saveBtn.addEventListener('click',()=>{ saveGame(); showMsg('Progreso guardado',1.5); });
+  ui.resetSaveBtn.addEventListener('click',()=>{ localStorage.removeItem(SAVE_KEY); state=freshState(false); syncToggles(); updateUI(); draw(); showMsg('Progreso borrado',1.8); });
+
+  window.addEventListener('keydown',(e)=>{
+    if(e.repeat) return;
+    if(e.key===' '){ e.preventDefault(); ui.pauseBtn.click(); }
+    if(e.key==='n' || e.key==='N') startNight();
+    if(e.key==='r' || e.key==='R') { if(state.phase==='lost') retryWave(); }
+    if(e.key==='1') selectBuild('blob'); if(e.key==='2') selectBuild('piku'); if(e.key==='3') selectBuild('wall');
+  });
+
+  document.getElementById('startBtn').addEventListener('click',()=>{ ui.splash.classList.add('hidden'); const loaded=loadGame(); syncToggles(); state.lastTime=0; requestAnimationFrame(loop); updateUI(); showMsg(loaded?'Progreso cargado. Fase de construcción: ajusta y pulsa N para la noche.':'Fase de construcción: coloca slimes (1/2/3). Cuando estés listo, inicia la noche.',3); });
+  document.getElementById('startBtn').addEventListener('keydown',(e)=>{ if(!e.repeat && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); e.currentTarget.click(); }});
+
+  updateUI(); draw();
+})();
+</script>
+    <script src="../shared/slime-rewards.js"></script>
+  <script>window.ND_GAME={id:'zanahoria-defense',title:'Zanahoria Defense',goal:'Protege el huerto por oleadas, con calma.',steps:['Coloca defensas en el día.','Inicia la noche cuando estés listo.','Respira entre oleadas y vuelve a intentar si hace falta.'],controls:'Clic/tap para colocar. Teclas 1/2/3, Espacio pausa, N noche, R reintentar.',tips:'El modo calma y la pausa están para ayudarte.'};</script>
+  <script src="../shared/game-shell.js"></script>
+</body>
+</html>

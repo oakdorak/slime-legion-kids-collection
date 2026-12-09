@@ -303,6 +303,8 @@ function initNavigation() {
 function triggerRewardCelebration() {
   AudioEngine.playSuccess();
   State.addStar();
+  if (window.SlimeRewards) { SlimeRewards.awardVictory('mini-zanahoria', 5); }
+  if (window.ND_XP) { window.ND_XP.awardGameXP('mini-zanahoria'); }
   
   const screen = document.getElementById('celebration-screen');
   screen.classList.add('active');

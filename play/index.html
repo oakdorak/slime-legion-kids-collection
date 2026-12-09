@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Neurodivertidos Godot - versión web jugable">
+<title>Neurodivertidos Godot (Web)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#231f24;--panel:#2d2730;--accent:#896ab0;--gold:#9b8e6c;--text:#e3e0a4;--sage:#a8b28a;}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;min-height:100vh}
+.wrap{max-width:1200px;margin:0 auto;padding:20px}
+a.back{color:var(--sage);text-decoration:none}
+h1{color:var(--accent);margin:.4rem 0} p{color:var(--gold);line-height:1.5}
+.frame-wrap{background:#000;border:2px solid rgba(137,106,176,.5);border-radius:16px;overflow:hidden;aspect-ratio:16/9;max-height:75vh}
+iframe{width:100%;height:100%;border:0;background:#111}
+.note{margin-top:12px;font-size:.9rem;color:var(--gold)}
+.btn{display:inline-block;background:var(--accent);color:#fff;padding:10px 16px;border-radius:12px;text-decoration:none;font-weight:700;margin-right:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../index.html">← Volver al hub</a>
+  <h1>Neurodivertidos Godot (Web)</h1>
+  <p>Build web <b>single-thread</b> (compatible con hosting estático). Incluye Zanahoria Defense rítmico y Slime Companion. Si no carga en tu navegador, usa la versión nativa.</p>
+  <p>
+    <a class="btn" href="./godot/index.html" target="_blank" rel="noopener">Abrir en pantalla completa</a>
+    <a class="btn" style="background:#3a3340;color:#e3e0a4" href="https://midirausch.itch.io/slime-companion" target="_blank" rel="noopener">Descarga nativa (itch.io)</a>
+  </p>
+  <div class="frame-wrap" id="godot-frame-wrap">
+    <iframe id="godot-frame" src="./godot/index.html" title="Neurodivertidos Godot" allow="autoplay; fullscreen; gamepad" loading="lazy"></iframe>
+  </div>
+  <div class="note" id="godot-note">Nota: audio/inputs requieren interacción del usuario. En móviles el rendimiento puede variar; el hub web HTML sigue siendo la opción más liviana. Si el embed no carga, abre la descarga nativa.</div>
+  <script>
+    // Graceful fallback when web export artifact isn't published in this branch yet.
+    fetch('./godot/index.html',{method:'HEAD'}).then(r=>{ if(!r.ok) throw 0; }).catch(()=>{
+      const w=document.getElementById('godot-frame-wrap'); if(w) w.innerHTML='<div style="padding:24px;color:#e3e0a4;font-family:Outfit,sans-serif">Build web Godot no publicado en esta rama (artefacto pesado). Usa la descarga nativa o genera <code>play/godot/</code> con el export Web single-thread.</div>';
+    });
+  </script>
+</div>
+<script>window.ND_GAME={id:'godot-web',title:'Neurodivertidos Godot (Web)',goal:'Juega la versión Godot en el navegador.',steps:['Pulsa "Abrir en pantalla completa" si quieres más espacio.','Elige un juego dentro del menú Godot.','Si no carga, usa la descarga nativa.'],controls:'Teclado/mouse según el juego. En móvil puede variar.',tips:'La versión HTML del hub es la opción más liviana.'};</script>
+<script src="../shared/game-shell.js"></script>
+</body>
+</html>

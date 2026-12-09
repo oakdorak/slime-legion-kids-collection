@@ -142,6 +142,9 @@
     <canvas id="magicCanvas"></canvas>
 
     <script>
+    <script src="../js/tts.js"></script>
+    <script src="../js/xp-system.js"></script>
+
         const canvas = document.getElementById('magicCanvas');
         const ctx = canvas.getContext('2d');
         const guide = document.getElementById('guide');
@@ -323,6 +326,8 @@
 
         function completeHechizo() {
             if (showFlowers) return;
+            if (window.SlimeRewards) SlimeRewards.awardVictory('magic-alphabet', 5);
+            if (window.ND_XP) window.ND_XP.awardGameXP('magic-alphabet');
             showFlowers = true;
             const letter = alphabet[currentLetterIndex];
             status.innerText = `✨ ¡MARAVILLOSO! ${letter} ✨`;
@@ -414,5 +419,8 @@
         resetBtn.addEventListener('click', () => { window.speechSynthesis.cancel(); resetState(); status.innerText = "MAGIA REINICIADA"; for(let i=0; i<60; i++) particles.push(new Particle(canvas.width/2, canvas.height-80, '#FFFFFF', 3)); });
         window.addEventListener('resize', resize); resize(); drawEverything();
     </script>
+    <script src="../shared/slime-rewards.js"></script>
+  <script>window.ND_GAME={id:'magic-alphabet',title:'Abecedario Mágico',goal:'Traza cada letra con calma para completar el hechizo.',steps:['Mira la letra guía.','Traza encima con el dedo o el mouse.','Completa la letra y pasa a la siguiente.'],controls:'Mantén presionado y dibuja. Botón reiniciar para empezar de nuevo.',tips:'No hace falta hacerlo perfecto; lo importante es practicar.'};</script>
+  <script src="../shared/game-shell.js"></script>
 </body>
 </html>

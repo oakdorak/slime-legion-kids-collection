@@ -157,6 +157,9 @@
     </div>
 
     <script>
+    <script src="../js/tts.js"></script>
+    <script src="../js/xp-system.js"></script>
+
         const PAIRS = [
             { emoji:'🐱', word:'GATO' },   { emoji:'🌙', word:'LUNA' },
             { emoji:'🌟', word:'SOL' },    { emoji:'🐶', word:'PERRO' },
@@ -271,7 +274,7 @@
                         waiting = true;
                         setTimeout(() => {
                             clearChips();
-                            if (score >= totalLevels) showVictory();
+                            if (score >= totalLevels) { if (window.SlimeRewards) SlimeRewards.awardVictory('word-flow', 5); if (window.ND_XP) window.ND_XP.awardGameXP('word-flow'); showVictory(); }
                             else nextLevel();
                         }, 1000);
                     } else {
@@ -353,5 +356,8 @@
             setTimeout(spawnLevel, 4000);
         }
     </script>
+    <script src="../shared/slime-rewards.js"></script>
+  <script>window.ND_GAME={id:'word-flow',title:'El Río de Palabras',goal:'Encuentra la palabra correcta antes de que pase.',steps:['Mira la palabra/imagen objetivo.','Toca la palabra correcta en el río.','Completa niveles a tu ritmo.'],controls:'Clic/tap en palabras. Teclado también funciona.',tips:'Leer despacio también vale.'};</script>
+  <script src="../shared/game-shell.js"></script>
 </body>
 </html>

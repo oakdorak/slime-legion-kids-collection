@@ -147,6 +147,9 @@
         <button id="play-again" onclick="startRound()">¡Jugar de nuevo!</button>
     </div>
     <script>
+    <script src="../js/tts.js"></script>
+    <script src="../js/xp-system.js"></script>
+
         const EMOTIONS = [
             { word: 'FELIZ',      emoji: '😊', label: 'feliz' },
             { word: 'TRISTE',     emoji: '😢', label: 'triste' },
@@ -273,6 +276,8 @@
         }
 
         function showVictory() {
+            if (window.SlimeRewards) SlimeRewards.awardPoints(3, '¡Emoción correcta!');
+            if (window.ND_XP) window.ND_XP.awardGameXP('emotion-mirror');
             document.getElementById('victory').style.display = 'flex';
             launchConfetti();
             speak('¡Lo lograste! Conoces todas las emociones. ¡Eres increíble!', 1.4);
@@ -298,5 +303,8 @@
             }, 3500);
         }
     </script>
+    <script src="../shared/slime-rewards.js"></script>
+  <script>window.ND_GAME={id:'emotion-mirror',title:'El Espejo Mágico',goal:'Reconoce la emoción que muestra la palabra.',steps:['Lee la emoción objetivo.','Elige la cara que corresponde.','Suma aciertos y sigue a tu ritmo.'],controls:'Clic/tap en una cara. También funciona con teclado (Tab + Enter).',tips:'Si dudas, respira y prueba otra vez.'};</script>
+  <script src="../shared/game-shell.js"></script>
 </body>
 </html>

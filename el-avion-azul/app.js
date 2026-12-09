@@ -184,6 +184,10 @@ function triggerLoopStunt() {
     // Increment Counter
     loopCount++;
     loopCounter.innerText = loopCount;
+    if (loopCount % 3 === 0) {
+      if (window.SlimeRewards) SlimeRewards.awardVictory('el-avion-azul', 3);
+      if (window.ND_XP) window.ND_XP.awardGameXP('el-avion-azul');
+    }
 
     // Show funny speech bubble
     showSpeechBubble("¡VUELTA LOOOCAAAA! 🌀");

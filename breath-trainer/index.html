@@ -112,6 +112,9 @@
     </div>
 
     <script>
+    <script src="../js/tts.js"></script>
+    <script src="../js/xp-system.js"></script>
+
         const canvas = document.getElementById('main');
         const ctx = canvas.getContext('2d');
         let W, H, cx, cy;
@@ -307,6 +310,8 @@
                         cyclesDone++;
                         document.getElementById('dot-' + cyclesDone).classList.add('done');
                         if (cyclesDone >= TOTAL_CYCLES) {
+                            if (window.SlimeRewards) SlimeRewards.awardVictory('breath-trainer', 5);
+                            if (window.ND_XP) window.ND_XP.awardGameXP('breath-trainer');
                             phase = 'idle'; setTimeout(showVictory, 500);
                         } else {
                             setTimeout(() => setPhase('inhale'), 500);
@@ -346,5 +351,8 @@
             setTimeout(() => setPhase('inhale'), 4500);
         }
     </script>
+    <script src="../shared/slime-rewards.js"></script>
+  <script>window.ND_GAME={id:'breath-trainer',title:'El Dragón que Respira',goal:'Respira con el dragón para sentir calma.',steps:['Sigue la instrucción: inhala, sostén, exhala.','Acompaña el ritmo del círculo.','Completa ciclos suaves.'],controls:'Clic/tap para empezar. Puedes parar cuando quieras.',tips:'Si te mareas, descansa y respira normal.'};</script>
+  <script src="../shared/game-shell.js"></script>
 </body>
 </html>

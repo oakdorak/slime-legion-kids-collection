@@ -159,6 +159,9 @@
     <button id="resetBtn" aria-label="Reiniciar juego" onclick="resetGame()">✨</button>
 
     <script>
+    <script src="../js/tts.js"></script>
+    <script src="../js/xp-system.js"></script>
+
         const canvas = document.getElementById('particles');
         const ctx = canvas.getContext('2d');
         let W, H;
@@ -289,6 +292,8 @@
                 burst(W / 2, H / 2, '#896ab0', 40);
                 burst(W / 2, H / 2, '#e3e0a4', 20);
                 speak(streak >= 10 ? '¡¡INCREÍBLE!! Racha de ' + streak : '¡Muy bien! Racha de ' + streak);
+                if (window.SlimeRewards) SlimeRewards.awardVictory('focus-trainer', 5);
+                if (window.ND_XP) window.ND_XP.awardGameXP('focus-trainer');
                 setTimeout(() => msg.style.opacity = '0', 2000);
             } else {
                 const quickWords = ['¡Bien!', '¡Sí!', '¡Perfecto!', '¡Eso!'];
@@ -329,5 +334,8 @@
             speak('¡Reiniciado! ¡A cazar burbujas!');
         }
     </script>
+    <script src="../shared/slime-rewards.js"></script>
+  <script>window.ND_GAME={id:'focus-trainer',title:'El Cazador de Burbujas',goal:'Entrena tu atención tocando las burbujas objetivo.',steps:['Mira qué burbuja debes tocar.','Toca la burbuja correcta.','Mantén una racha cómoda, sin prisa.'],controls:'Clic/tap en las burbujas.',tips:'Las distracciones pasan; vuelve al objetivo con calma.'};</script>
+  <script src="../shared/game-shell.js"></script>
 </body>
 </html>

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="NeuroDivertidos: Gaming neurodivergente de alta fidelidad para morros. Mini Zanahoria, Abecedario Mágico y El Avión Azul.">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self';">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://ko-fi.com https://www.ko-fi.com; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self';">
     <title>NeuroDivertidos: La Legión de los Morros</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -125,14 +125,135 @@
             text-align: center;
             opacity: 0.7;
         }
+
+        /* Landing splash overlay */
+        .splash {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: var(--bg-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1.5rem;
+        }
+        .splash.hidden { display: none; }
+        .splash-content {
+            text-align: center;
+            max-width: 420px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        .splash-title {
+            font-size: clamp(2rem, 7vw, 3rem);
+            font-weight: 800;
+            color: var(--accent-color);
+            margin: 0;
+            text-shadow: 0 0 30px rgba(137,106,176,0.4);
+        }
+        .splash-sub {
+            color: var(--muted-gold);
+            font-size: 1.05rem;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .kofi-btn {
+            display: inline-block;
+            background: #FF5E5B;
+            color: #fff;
+            font-weight: 800;
+            font-size: 1.2rem;
+            text-decoration: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            box-shadow: 0 8px 24px rgba(255,94,91,0.35);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .kofi-btn:active { transform: scale(0.97); box-shadow: 0 4px 12px rgba(255,94,91,0.3); }
+        .continue-btn {
+            background: transparent;
+            color: var(--text-color);
+            border: 2px solid var(--text-color);
+            font-weight: 600;
+            font-size: 1.05rem;
+            padding: 0.8rem 1.8rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+        .continue-btn:active { background: rgba(227,224,164,0.12); }
+        .splash-foot {
+            color: var(--muted-gold);
+            font-size: 0.8rem;
+            opacity: 0.6;
+            margin: 0;
+        }
+
+        /* Slime hub status */
+        #slime-hub-status{max-width:1000px;width:100%;margin-bottom:2rem;background:rgba(45,40,50,0.7);border:2px solid var(--accent-color);border-radius:20px;padding:1.2rem 1.8rem;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;}
+        #slime-hub-status .slime-left{display:flex;align-items:center;gap:1.2rem;}
+        #slime-hub-status img{width:72px;height:72px;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 0 10px rgba(137,106,176,0.6));}
+        #slime-hub-status .slime-name{font-size:1.4rem;font-weight:800;color:var(--sage);}
+        #slime-hub-status .slime-meta{font-size:0.85rem;color:var(--muted-gold);text-transform:uppercase;letter-spacing:1px;}
+        #slime-hub-status .slime-phase{font-size:0.9rem;color:var(--text-color);opacity:0.9;}
+        #slime-hub-status .bar-wrap{flex:1;min-width:200px;}
+        #slime-hub-status .bar{background:rgba(35,31,36,0.8);height:12px;border-radius:999px;overflow:hidden;border:1px solid rgba(137,106,176,0.4);}
+        #slime-hub-status .bar-fill{height:100%;width:0%;background:linear-gradient(90deg,#896ab0,#a8b28a);border-radius:999px;transition:width .5s ease;}
+        .slime-select{background:rgba(137,106,176,0.2);border:1px solid var(--accent-color);color:var(--text-color);padding:8px 10px;border-radius:12px;font-size:0.85rem;font-family:inherit;}
+        .how-it-works{max-width:1000px;width:100%;margin:0 0 2rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;}
+        .how-step{display:flex;gap:12px;align-items:flex-start;background:rgba(137,106,176,0.06);border:1px solid rgba(137,106,176,0.25);border-radius:16px;padding:14px 16px;}
+        .how-num{width:28px;height:28px;border-radius:50%;background:var(--accent-color);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex:0 0 28px;}
+        .how-step b{color:var(--sage);display:block;margin-bottom:4px}
+        .how-step p{margin:0;color:var(--text-color);opacity:.85;font-size:.92rem;line-height:1.45}
+        @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
     </style>
 </head>
 <body>
+    <div class="splash" id="splash">
+        <div class="splash-content">
+            <h1 class="splash-title">NeuroDivertidos 🥕🤡</h1>
+            <p class="splash-sub">Juegos para mentes diversas. Tu apoyo nos ayuda a crear m&aacute;s juegos terap&eacute;uticos.</p>
+            <a href="https://ko-fi.com/robbitslime" id="kofi-btn" class="kofi-btn">&#9749; Apoya en Ko-fi</a>
+            <button id="continue-btn" class="continue-btn">Continuar a los juegos &rarr;</button>
+            <p class="splash-foot">&copy; 2026 NeuroDivertidos</p>
+        </div>
+    </div>
+
     <header>
         <h1>NeuroDivertidos 🥕🤡</h1>
         <p>Gaming Neurodivergente de Alta Fidelidad. Porque aprender debe ser una pelea divertida.</p>
     </header>
 
+    <div id="slime-hub-status">
+        <div class="slime-left">
+            <img id="hub-slime-sprite" src="./slime-evolution/sprites/minizanahoria_phase1.webp" alt="Slime">
+            <div>
+                <div class="slime-meta">Compañero Slime Activo</div>
+                <div id="hub-slime-name" class="slime-name">Mini-Zanahoria</div>
+                <div id="hub-slime-phase" class="slime-phase">Fase 1: Blob</div>
+            </div>
+        </div>
+        <div class="bar-wrap">
+            <div style="display:flex;justify-content:space-between;font-size:0.85rem;margin-bottom:6px;">
+                <span id="hub-slime-pts">0 Puntos de Evolución</span>
+                <span id="hub-slime-next">Siguiente fase: 10 pts</span>
+            </div>
+            <div class="bar"><div id="hub-slime-bar" class="bar-fill"></div></div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <select id="hub-slime-select" class="slime-select" aria-label="Elegir slime"></select>
+            <a href="./slime-evolution/index.html" style="background:rgba(137,106,176,0.2);border:1px solid var(--accent-color);color:var(--text-color);text-decoration:none;padding:8px 16px;border-radius:12px;font-size:0.85rem;font-weight:600;">Ver Atlas</a>
+        </div>
+    </div>
+
+
+    <section class="how-it-works" aria-label="Cómo funciona">
+        <div class="how-step"><span class="how-num">1</span><div><b>Elige un juego</b><p>Cada uno entrena una habilidad distinta, a tu ritmo.</p></div></div>
+        <div class="how-step"><span class="how-num">2</span><div><b>Juega con calma</b><p>Sin prisa, sin castigos. Puedes pausar o volver cuando quieras.</p></div></div>
+        <div class="how-step"><span class="how-num">3</span><div><b>Haz crecer tu slime</b><p>Al completar retos ganas puntos de evolución para tu compañero.</p></div></div>
+    </section>
     <div class="collection-grid">
         <a href="./mini-zanahoria/index.html" class="game-card">
             <span class="icon">🥕</span>
@@ -182,16 +303,85 @@
             <span class="badge">Dislexia · Lectura</span>
         </a>
 
-        <a href="./slime-evolution/index.html" class="game-card">
-            <span class="icon">🧬</span>
-            <h2>Slime Evolution</h2>
-            <p>Atlas de sprites y evolución de personajes. 7 personajes, 30 fases, charts de evolución completa.</p>
-            <span class="badge">Assets · Evolución</span>
+        <a href="./zanahoria-defense/index.html" class="game-card">
+            <span class="icon">🥕</span>
+            <h2>Zanahoria Defense</h2>
+            <p>Defiende el huerto en oleadas día/noche. Construye, respira y gana puntos de evolución por cada oleada.</p>
+            <span class="badge">TEA/TDAH · Regulación</span>
+        </a>
+
+        <a href="./play/index.html" class="game-card">
+            <span class="icon">🎮</span>
+            <h2>Neurodivertidos Godot (Web)</h2>
+            <p>Versión Godot jugable en navegador: Zanahoria Defense rítmico + Slime Companion. Single-thread, hosting estático.</p>
+            <span class="badge">Godot · Beta Web</span>
         </a>
     </div>
 
     <footer>
         &copy; 2026 NeuroDivertidos | Juegos para mentes diversas. Aprender es una pelea que se gana riendo.
     </footer>
+
+    <script src="shared/slime-rewards.js"></script>
+    <script src="js/xp-system.js"></script>
+    <script>
+        (function () {
+            function renderHubSlime(){
+                if(!window.SlimeRewards) return;
+                var pts = SlimeRewards.getPoints();
+                var charId = SlimeRewards.getCharacter();
+                var phase = SlimeRewards.getPhaseInfo(pts);
+                var charData = (SlimeRewards.CHARACTERS||{})[charId] || {name:'Mini-Zanahoria'};
+                var nameEl = document.getElementById('hub-slime-name');
+                var phaseEl = document.getElementById('hub-slime-phase');
+                var ptsEl = document.getElementById('hub-slime-pts');
+                var nextEl = document.getElementById('hub-slime-next');
+                var bar = document.getElementById('hub-slime-bar');
+                var img = document.getElementById('hub-slime-sprite');
+                var sel = document.getElementById('hub-slime-select');
+                if(nameEl) nameEl.textContent = charData.name || charId;
+                if(phaseEl) phaseEl.textContent = phase.name;
+                if(ptsEl) ptsEl.textContent = pts + ' Puntos de Evolución';
+                if(nextEl) nextEl.textContent = phase.nextPoints ? ('Siguiente fase: ' + phase.nextPoints + ' pts') : '¡Evolución máxima!';
+                if(bar) bar.style.width = (phase.progressPct||0) + '%';
+                if(img) img.src = './slime-evolution/sprites/' + charId + '_' + phase.key + '.webp';
+                if(sel && sel.options.length === 0){
+                    Object.keys(SlimeRewards.CHARACTERS||{}).forEach(function(k){
+                        var o=document.createElement('option'); o.value=k; o.textContent=SlimeRewards.CHARACTERS[k].name; if(k===charId) o.selected=true; sel.appendChild(o);
+                    });
+                    sel.addEventListener('change', function(){ SlimeRewards.setCharacter(sel.value); renderHubSlime(); });
+                }
+            }
+            renderHubSlime();
+            window.addEventListener('focus', renderHubSlime);
+            document.addEventListener('visibilitychange', function(){ if(!document.hidden) renderHubSlime(); });
+        })();
+
+        (function () {
+            var splash = document.getElementById('splash');
+            var kofiBtn = document.getElementById('kofi-btn');
+            var continueBtn = document.getElementById('continue-btn');
+            try {
+                if (localStorage.getItem('nd_splash_seen')) {
+                    splash.classList.add('hidden');
+                }
+            } catch (e) {}
+            kofiBtn.addEventListener('click', function (e) {
+                e.preventDefault();
+                var Browser = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Browser;
+                if (Browser && Browser.open) {
+                    Browser.open({ url: 'https://ko-fi.com/robbitslime' });
+                } else {
+                    window.open('https://ko-fi.com/robbitslime', '_blank');
+                }
+            });
+            continueBtn.addEventListener('click', function () {
+                splash.classList.add('hidden');
+                try { localStorage.setItem('nd_splash_seen', '1'); } catch (e) {}
+            });
+        })();
+
+    </script>
+    </script>
 </body>
 </html>
