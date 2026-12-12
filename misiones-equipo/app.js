@@ -1,9 +1,36 @@
 const LEVELS=[
- {map:[".......",".P..D.G","......."],door:[4,1],start:[1,1],goal:[6,1]},
- {map:[".......",".P.D.G.",".##....","......."],door:[3,1],start:[1,1],goal:[5,1]},
- {map:["..#....",".P#D.G.","..#....","......."],door:[3,1],start:[1,1],goal:[5,1]},
- {map:[".......",".P.#...",".#.#D..",".#...G."],door:[4,2],start:[1,1],goal:[5,3]},
- {map:[".......",".P#D.G.","..#.#..","......."],door:[3,1],start:[1,1],goal:[5,1]},
+ {map:[
+  "#######",
+  "#P.D.G#",
+  "#######"
+ ]},
+ {map:[
+  "#######",
+  "#P#..G#",
+  "#..D.##",
+  "#######"
+ ]},
+ {map:[
+  "#######",
+  "#P.#.G#",
+  "##D#.##",
+  "#.....#",
+  "#######"
+ ]},
+ {map:[
+  "#######",
+  "#P..#G#",
+  "###D#.#",
+  "#.....#",
+  "#######"
+ ]},
+ {map:[
+  "#######",
+  "#P#...#",
+  "#.#.#G#",
+  "#...D##",
+  "#######"
+ ]}
 ];
 function findChar(map,ch){ for(let y=0;y<map.length;y++){ const x=map[y].indexOf(ch); if(x>=0) return [x,y]; } return null; }
 LEVELS.forEach(l=>{ l.start=findChar(l.map,'P')||l.start; l.door=findChar(l.map,'D')||l.door; l.goal=findChar(l.map,'G')||l.goal; });
