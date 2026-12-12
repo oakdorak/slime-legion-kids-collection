@@ -1,10 +1,12 @@
 const LEVELS=[
- {map:[".......",".P..D.G","......."],door:[1,4],start:[1,1],goal:[1,6]},
- {map:[".......",".P.D.G.",".##....","......."],door:[1,3],start:[1,1],goal:[1,5]},
- {map:["..#....",".P#D.G.","..#....","......."],door:[1,4],start:[1,1],goal:[1,6]},
- {map:[".......",".P.#...",".#.#D..",".#...G."],door:[2,5],start:[1,1],goal:[3,6]},
- {map:[".......",".P#D.G.","..#.#..","......."],door:[1,3],start:[1,1],goal:[1,6]},
+ {map:[".......",".P..D.G","......."],door:[4,1],start:[1,1],goal:[6,1]},
+ {map:[".......",".P.D.G.",".##....","......."],door:[3,1],start:[1,1],goal:[5,1]},
+ {map:["..#....",".P#D.G.","..#....","......."],door:[3,1],start:[1,1],goal:[5,1]},
+ {map:[".......",".P.#...",".#.#D..",".#...G."],door:[4,2],start:[1,1],goal:[5,3]},
+ {map:[".......",".P#D.G.","..#.#..","......."],door:[3,1],start:[1,1],goal:[5,1]},
 ];
+function findChar(map,ch){ for(let y=0;y<map.length;y++){ const x=map[y].indexOf(ch); if(x>=0) return [x,y]; } return null; }
+LEVELS.forEach(l=>{ l.start=findChar(l.map,'P')||l.start; l.door=findChar(l.map,'D')||l.door; l.goal=findChar(l.map,'G')||l.goal; });
 let i=0,score=0,calm=true,paused=false,voiceOn=false,locked=false,doorOpen=false,px=1,py=1;
 const $=id=>document.getElementById(id);
 function speak(t){ if(!voiceOn||!window.speechSynthesis) return; window.speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); u.lang='es-MX'; u.rate=0.85; const v=window.speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith('es')); if(v) u.voice=v; window.speechSynthesis.speak(u); }
