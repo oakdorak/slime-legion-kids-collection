@@ -1,0 +1,31 @@
+/* NeuroDivertidos Pixel UI - calm, consistent, neuroaffirming */
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
+:root{
+  --nd-bg:#231f24;
+  --nd-panel:#2d2832;
+  --nd-purple:#896ab0;
+  --nd-gold:#9b8e6c;
+  --nd-cream:#e3e0a4;
+  --nd-sage:#a8b28a;
+  --nd-muted:#d8d3a0;
+}
+body{font-family:'Nunito',system-ui,-apple-system,sans-serif !important; background-color:var(--nd-bg); color:var(--nd-cream);}
+button,.btn,.game-card,a.card,.control-btn,.lang-btn,.reward-btn,.settings-btn,.back-link{min-height:44px;}
+button,.btn,.control-btn,.lang-btn,.reward-btn,.settings-btn{font-family:'Nunito',system-ui,sans-serif !important; border-radius:12px !important;}
+/* pixel icons */
+.px-icon{width:40px;height:40px;image-rendering:pixelated;image-rendering:crisp-edges;display:inline-block;vertical-align:middle;flex-shrink:0;}
+.px-icon.sm{width:24px;height:24px;}
+.px-icon.lg{width:64px;height:64px;}
+.px-icon.xl{width:80px;height:80px;}
+.game-card .icon img.px-icon{width:56px;height:56px;image-rendering:pixelated;}
+.game-card .icon{display:flex;align-items:center;justify-content:center;min-height:64px;}
+/* calmer interactions */
+a,button,.game-card{transition:transform .18s ease, box-shadow .18s ease, background-color .18s ease, border-color .18s ease !important;}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important;}
+}
+/* soften focus without removing it */
+:focus-visible{outline:3px solid var(--nd-cream);outline-offset:3px;}
+/* calmer cards */
+.game-card{border-radius:16px !important;}
+.game-card:hover{transform:translateY(-4px) !important;}
