@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stop & Go — NeuroDivertidos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+  <h1>Stop & Go</h1>
+  <p class="sub">Toca cuando es GO. Espera cuando es STOP. A veces la regla cambia.</p>
+  <div class="topbar">
+    <div class="pill">Ronda: <span id="roundNum">1</span>/<span id="roundTotal">12</span></div>
+    <div class="pill">Puntos: <span id="scoreNum">0</span></div>
+  </div>
+  <div class="controls">
+    <button class="btn secondary" id="calmBtn" aria-pressed="true">Calma: ON</button>
+    <button class="btn secondary" id="pauseBtn" aria-pressed="false">Pausa</button>
+    <button class="btn secondary" id="voiceBtn" aria-pressed="false">Voz: OFF</button>
+    <button class="btn secondary" id="resetBtn">Reiniciar</button>
+  </div>
+  <div class="scene-card">
+    <div class="rule" id="ruleText">Regla: toca en VERDE</div>
+    <div class="signal" id="signal">GO</div>
+    <div class="stim" id="stimEmoji">⭐</div>
+  </div>
+  <button class="btn main action-btn" id="tapBtn">¡Tocar!</button>
+  <div class="feedback" id="feedback" aria-live="polite">Espera la señal.</div>
+</main>
+<script>window.ND_GAME={id:'stop-go',title:'Stop & Go',goal:'Practicar esperar y controlar el impulso. Toca solo cuando la señal lo pide.',steps:['Mira la regla en pantalla.','Si dice GO/toca, presiona el botón.','Si dice STOP/espera, no toques. A veces la regla cambia.'],controls:'Botón grande o Enter/Espacio. P pausa. V voz.',tips:'Equivocarte está bien. El juego te ayuda a practicar parar.'};</script>
+<script src="../shared/slime-rewards.js"></script><script src="../shared/game-shell.js"></script><script src="app.js"></script>
+</body></html>

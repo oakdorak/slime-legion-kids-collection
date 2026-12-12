@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laboratorio Calma-Respuesta — NeuroDivertidos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+  <h1>Laboratorio Calma-Respuesta</h1>
+  <p class="sub">Primero calma, luego elige. Practica responder sin prisa.</p>
+  <div class="topbar">
+    <div class="pill">Reto: <span id="roundNum">1</span>/<span id="roundTotal">5</span></div>
+    <div class="pill">Logros: <span id="scoreNum">0</span></div>
+  </div>
+  <div class="controls">
+    <button class="btn secondary" id="calmBtn" aria-pressed="true">Calma: ON</button>
+    <button class="btn secondary" id="pauseBtn" aria-pressed="false">Pausa</button>
+    <button class="btn secondary" id="voiceBtn" aria-pressed="false">Voz: OFF</button>
+    <button class="btn secondary" id="resetBtn">Reiniciar</button>
+  </div>
+  <div class="scene-card">
+    <div class="scene-emoji" id="sceneEmoji">😤</div>
+    <div class="scene-title" id="sceneTitle">Situación</div>
+    <p class="scene-text" id="sceneText"></p>
+  </div>
+  <div class="breath-card" id="breathCard">
+    <div class="breath-circle" id="breathCircle">Respira</div>
+    <p class="breath-text" id="breathText">Haz 3 respiraciones antes de elegir.</p>
+    <button class="btn main" id="breathBtn">Ya respiré</button>
+  </div>
+  <div class="choices" id="choices"></div>
+  <div class="feedback" id="feedback" aria-live="polite">Primero respira, luego elige.</div>
+</main>
+<script>window.ND_GAME={id:'laboratorio-calma',title:'Laboratorio Calma-Respuesta',goal:'Practicar calmarte antes de responder cuando algo te frustra.',steps:['Mira la situación.','Haz 3 respiraciones con el círculo.','Elige una respuesta calmada.'],controls:'Botones en pantalla o teclas 1-3. P pausa. V voz.',tips:'Parar y respirar te da tiempo para elegir.'};</script>
+<script src="../shared/slime-rewards.js"></script><script src="../shared/game-shell.js"></script><script src="app.js"></script>
+</body></html>
