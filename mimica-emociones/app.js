@@ -215,14 +215,15 @@ function gazeDirection(landmarks){
   let dir = 'centro';
 
   // horizontal: combine head yaw and iris (forgiving)
-  const leftScore = (myaw < 0.44 ? (0.44 - myaw) * 4 : 0) + (hasIris && mx < 0.42 ? (0.42 - mx) * 3 : 0);
-  const rightScore = (myaw > 0.56 ? (myaw - 0.56) * 4 : 0) + (hasIris && mx > 0.58 ? (mx - 0.58) * 3 : 0);
-  // vertical: head pitch primary (works even with small eyes), iris secondary
-  const upScore = (pitch < 0.45 ? (0.45 - pitch) * 5 : 0) + (hasIris && ry < 0.42 ? (0.42 - ry) * 2 : 0);
-  const downScore = (pitch > 0.58 ? (pitch - 0.58) * 5 : 0) + (hasIris && ry > 0.60 ? (ry - 0.60) * 2 : 0);
+  const leftScore = (myaw < 0.43 ? (0.43 - myaw) * 4 : 0) + (hasIris && mx < 0.40 ? (0.40 - mx) * 3 : 0);
+  const rightScore = (myaw > 0.57 ? (myaw - 0.57) * 4 : 0) + (hasIris && mx > 0.60 ? (mx - 0.60) * 3 : 0);
+  // vertical: head pitch primary (works even with small eyes), iris secondary.
+  // "arriba" needs deliberate head/eye lift to avoid false positives.
+  const upScore = (pitch < 0.40 ? (0.40 - pitch) * 5 : 0) + (hasIris && ry < 0.38 ? (0.38 - ry) * 2.5 : 0);
+  const downScore = (pitch > 0.60 ? (pitch - 0.60) * 5 : 0) + (hasIris && ry > 0.62 ? (ry - 0.62) * 2 : 0);
 
   const scores = { izquierda:leftScore, derecha:rightScore, arriba:upScore, abajo:downScore };
-  let bestDir = 'centro'; let bestVal = 0.10; // minimum threshold (forgiving)
+  let bestDir = 'centro'; let bestVal = 0.18; // higher threshold = more stable center
   for(const [k,v] of Object.entries(scores)){ if(v > bestVal){ bestVal = v; bestDir = k; } }
   dir = bestDir;
   return {dir, rx:mx, ry, yaw:myaw, pitch};
@@ -258,10 +259,10 @@ function startDetectLoop(){
       const target = current();
       $('detectValue').textContent = `mirando ${g.dir}`;
       const match = g.dir === target.dir;
-      const pct = match ? Math.min(100, (state.hold+1) * (state.calm?14:20)) : 10;
-      $('meterFill').style.width = pct + '%';
-      if(match) state.hold += 1; else state.hold = Math.max(0, state.hold - 1);
       const needed = state.calm ? 8 : 5;
+      if(match) state.hold += 1; else state.hold = Math.max(0, state.hold - 0.5);
+      const pct = Math.max(5, Math.min(100, Math.round((state.hold / needed) * 100)));
+      $('meterFill').style.width = pct + '%';
       if(state.hold >= needed){
         state.hold = 0;
         advanceAfterSuccess(`¡Sí! Miraste ${target.word.toLowerCase()}. +1 punto.`);
