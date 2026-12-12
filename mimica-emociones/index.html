@@ -21,8 +21,10 @@
     </div>
 
     <div class="controls">
+      <button class="btn secondary" id="modeBtn" aria-pressed="false">Modo: Emociones</button>
       <button class="btn secondary" id="camBtn" aria-pressed="false">Cámara: OFF</button>
       <button class="btn secondary" id="previewBtn" aria-pressed="true">Mi espejo: ON</button>
+      <button class="btn secondary" id="voiceBtn" aria-pressed="false">Voz: OFF</button>
       <button class="btn secondary" id="pauseBtn" aria-pressed="false">Pausa</button>
       <button class="btn secondary" id="calmBtn" aria-pressed="true">Calma: ON</button>
       <button class="btn secondary" id="skipBtn">Siguiente</button>
@@ -68,14 +70,14 @@
     window.ND_GAME = {
       id: 'mimica-emociones',
       title: 'Mímica Mágica',
-      goal: 'Mira una emoción y practica hacerla con tu cara. Puedes usar la cámara o hacerlo sin cámara.',
+      goal: 'Practica emociones y juego de mirada con el slime. Puedes usar cámara (opcional y privada) o modo manual.',
       steps: [
-        'Mira la emoción que muestra el slime.',
-        'Prueba imitarla con tu cara, a tu ritmo.',
-        'Si quieres, enciende la cámara (es opcional y privada). Pulsa "Lo intenté" cuando estés listo.'
+        'Elige modo: Emociones (imita la cara) o Mirada (sigue al slime con los ojos).',
+        'Mira lo que muestra el slime y prueba hacerlo a tu ritmo.',
+        'Si quieres, enciende la cámara y/o la voz. También puedes usar "Lo intenté" sin cámara.'
       ],
-      controls: 'Botones en pantalla. Teclas: Enter/Espacio = "Lo intenté", S = siguiente, P = pausa, C = cámara.',
-      tips: 'No hay respuesta mala. No tienes que mirar fijo a la cámara. Puedes parar cuando quieras.'
+      controls: 'Botones en pantalla. Teclas: Enter/Espacio = Lo intenté, S = siguiente, P = pausa, C = cámara, V = voz, M = modo.',
+      tips: 'No hay respuesta mala. No tienes que mirar fijo. La cámara es opcional y nada se graba ni se sube.'
     };
   </script>
   <script src="../shared/slime-rewards.js"></script>
