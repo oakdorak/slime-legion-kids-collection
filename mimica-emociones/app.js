@@ -14,11 +14,11 @@ const EMOTIONS = [
 ];
 
 const GAZE_TARGETS = [
-  { id:'centro', word:'CENTRO', emoji:'🎯', hint:'Mira al centro, hacia el slime.', dir:'center' },
-  { id:'izquierda', word:'IZQUIERDA', emoji:'👈', hint:'Mira suave hacia la izquierda.', dir:'left' },
-  { id:'derecha', word:'DERECHA', emoji:'👉', hint:'Mira suave hacia la derecha.', dir:'right' },
-  { id:'arriba', word:'ARRIBA', emoji:'👆', hint:'Mira suave hacia arriba.', dir:'up' },
-  { id:'abajo', word:'ABAJO', emoji:'👇', hint:'Mira suave hacia abajo.', dir:'down' }
+  { id:'centro', word:'CENTRO', emoji:'🎯', hint:'Mira al centro, hacia el slime.', dir:'centro' },
+  { id:'izquierda', word:'IZQUIERDA', emoji:'👈', hint:'Mueve los ojos o la cabeza suave hacia la izquierda.', dir:'izquierda' },
+  { id:'derecha', word:'DERECHA', emoji:'👉', hint:'Mueve los ojos o la cabeza suave hacia la derecha.', dir:'derecha' },
+  { id:'arriba', word:'ARRIBA', emoji:'👆', hint:'Mueve los ojos o la cabeza suave hacia arriba (como mirando al techo).', dir:'arriba' },
+  { id:'abajo', word:'ABAJO', emoji:'👇', hint:'Mueve los ojos o la cabeza suave hacia abajo.', dir:'abajo' }
 ];
 
 function avg(blendshapes, names){ let sum=0,count=0; for(const n of names){ const v=blendshapes.get(n); if(typeof v==='number'){sum+=v;count++;} } return count?sum/count:0; }
@@ -189,28 +189,43 @@ function resizeOverlay(){
 }
 
 function gazeDirection(landmarks){
-  // iris centers: 468 left, 473 right. eye corners: left eye 33(outer) 133(inner), right eye 362(inner) 263(outer)
-  // vertical refs: left eye 159(top) 145(bottom), right eye 386(top) 374(bottom)
-  if(!landmarks || landmarks.length < 474) return null;
+  // Iris + head position fallback. Eyes-small friendly: head pitch/yaw are primary for up/down/left/right, iris refines when available.
+  if(!landmarks || landmarks.length < 10) return null;
   const L = landmarks;
-  const leftRatioX = ratio(L[468].x, L[33].x, L[133].x);
-  const rightRatioX = ratio(L[473].x, L[362].x, L[263].x);
-  const leftRatioY = ratio(L[468].y, L[159].y, L[145].y);
-  const rightRatioY = ratio(L[473].y, L[386].y, L[374].y);
-  const rx = (leftRatioX + rightRatioX) / 2; // 0..1 within eye, raw coords
-  const ry = (leftRatioY + rightRatioY) / 2;
-  // raw frame: smaller x = subject's right side in real life = appears left on mirrored view.
-  // We want direction the user feels: mirrored view. So invert X.
-  const mx = 1 - rx;
+  // head yaw: nose tip (1) relative to face left/right (234, 454)
+  const yaw = ratio(L[1].x, L[234].x, L[454].x); // ~0.5 center
+  // head pitch: nose tip relative to forehead (10) and chin (152)
+  const pitch = ratio(L[1].y, L[10].y, L[152].y); // smaller = higher up
+
+  // iris if available
+  let mx = 0.5, ry = 0.5, hasIris = false;
+  if(landmarks.length >= 474 && L[468] && L[473]){
+    const leftRatioX = ratio(L[468].x, L[33].x, L[133].x);
+    const rightRatioX = ratio(L[473].x, L[362].x, L[263].x);
+    const leftRatioY = ratio(L[468].y, L[159].y, L[145].y);
+    const rightRatioY = ratio(L[473].y, L[386].y, L[374].y);
+    const rx = (leftRatioX + rightRatioX) / 2;
+    ry = (leftRatioY + rightRatioY) / 2;
+    mx = 1 - rx; // mirror for user's perspective
+    hasIris = true;
+  }
+
+  // mirrored yaw for user perspective
+  const myaw = 1 - yaw;
   let dir = 'centro';
-  if(mx < 0.38) dir = 'izquierda';
-  else if(mx > 0.62) dir = 'derecha';
-  if(ry < 0.35 && dir==='centro') dir = 'arriba';
-  else if(ry > 0.65 && dir==='centro') dir = 'abajo';
-  // if strong vertical, prefer vertical
-  if(ry < 0.32) dir = 'arriba';
-  if(ry > 0.68) dir = 'abajo';
-  return {dir, rx:mx, ry};
+
+  // horizontal: combine head yaw and iris (forgiving)
+  const leftScore = (myaw < 0.44 ? (0.44 - myaw) * 4 : 0) + (hasIris && mx < 0.42 ? (0.42 - mx) * 3 : 0);
+  const rightScore = (myaw > 0.56 ? (myaw - 0.56) * 4 : 0) + (hasIris && mx > 0.58 ? (mx - 0.58) * 3 : 0);
+  // vertical: head pitch primary (works even with small eyes), iris secondary
+  const upScore = (pitch < 0.45 ? (0.45 - pitch) * 5 : 0) + (hasIris && ry < 0.42 ? (0.42 - ry) * 2 : 0);
+  const downScore = (pitch > 0.58 ? (pitch - 0.58) * 5 : 0) + (hasIris && ry > 0.60 ? (ry - 0.60) * 2 : 0);
+
+  const scores = { izquierda:leftScore, derecha:rightScore, arriba:upScore, abajo:downScore };
+  let bestDir = 'centro'; let bestVal = 0.10; // minimum threshold (forgiving)
+  for(const [k,v] of Object.entries(scores)){ if(v > bestVal){ bestVal = v; bestDir = k; } }
+  dir = bestDir;
+  return {dir, rx:mx, ry, yaw:myaw, pitch};
 }
 function ratio(v, a, b){ const d = (b-a); if(Math.abs(d) < 0.0001) return 0.5; return (v-a)/d; }
 
