@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Turno del Slime — NeuroDivertidos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <h1>Turno del Slime</h1>
+    <p class="sub">A veces toca esperar y a veces toca a ti. Practica turnos con el slime.</p>
+    <div class="topbar">
+      <div class="pill">Ronda: <span id="roundNum">1</span>/<span id="roundTotal">8</span></div>
+      <div class="pill">Puntos: <span id="scoreNum">0</span></div>
+      <div class="pill">Turno: <span id="turnLabel">Espera</span></div>
+    </div>
+    <div class="controls">
+      <button class="btn secondary" id="calmBtn" aria-pressed="true">Calma: ON</button>
+      <button class="btn secondary" id="pauseBtn" aria-pressed="false">Pausa</button>
+      <button class="btn secondary" id="voiceBtn" aria-pressed="false">Voz: OFF</button>
+      <button class="btn secondary" id="resetBtn">Reiniciar</button>
+    </div>
+    <div class="board">
+      <div class="turn-card">
+        <div class="signal" id="signal" data-state="wait">
+          <div class="signal-light red" id="lightRed"></div>
+          <div class="signal-light yellow" id="lightYellow"></div>
+          <div class="signal-light green" id="lightGreen"></div>
+        </div>
+        <div class="big-emoji" id="bigEmoji">🫧</div>
+        <div class="turn-text" id="turnText">Es turno del slime...</div>
+        <p class="turn-hint" id="turnHint">Espera un momento. Cuando se ponga verde, te toca.</p>
+      </div>
+      <button class="btn main action-btn" id="actionBtn">Tocar el tambor</button>
+    </div>
+    <div class="feedback" id="feedback" aria-live="polite">Mira el semáforo: rojo = espera, verde = tu turno.</div>
+  </main>
+  <script>window.ND_GAME={id:'turno-del-slime',title:'Turno del Slime',goal:'Practicar esperar tu turno y responder cuando te toca.',steps:['Mira el semáforo.','Cuando está rojo, espera: es turno del slime.','Cuando está verde, toca el botón.'],controls:'Botón grande o Enter/Espacio. P pausa. V voz.',tips:'Si tocas antes, no pasa nada: solo espera al verde.'};</script>
+  <script src="../shared/slime-rewards.js"></script>
+  <script src="../shared/game-shell.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
