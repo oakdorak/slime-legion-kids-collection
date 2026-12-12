@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mímica Mágica — NeuroDivertidos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <h1>Mímica Mágica</h1>
+    <p class="sub">Mira la emoción y prueba hacerla con tu cara. A tu ritmo, a tu manera.</p>
+
+    <div class="topbar">
+      <div class="pill">Emoción: <span id="roundNum">1</span>/<span id="roundTotal">6</span></div>
+      <div class="pill">Logros: <span id="scoreNum">0</span></div>
+      <div class="pill">Cámara: <span id="camStatus">apagada</span></div>
+    </div>
+
+    <div class="controls">
+      <button class="btn secondary" id="camBtn" aria-pressed="false">Cámara: OFF</button>
+      <button class="btn secondary" id="previewBtn" aria-pressed="true">Mi espejo: ON</button>
+      <button class="btn secondary" id="pauseBtn" aria-pressed="false">Pausa</button>
+      <button class="btn secondary" id="calmBtn" aria-pressed="true">Calma: ON</button>
+      <button class="btn secondary" id="skipBtn">Siguiente</button>
+    </div>
+
+    <div class="board">
+      <section class="target-card" aria-label="Emoción a imitar">
+        <div class="card-kicker">Imita esta emoción</div>
+        <div class="target-emoji" id="targetEmoji" aria-hidden="true">😊</div>
+        <img id="targetSlime" class="target-slime" src="../slime-evolution/sprites/minizanahoria_phase1.webp" alt="Slime mostrando la emoción">
+        <div class="target-word" id="targetWord">FELIZ</div>
+        <p class="target-hint" id="targetHint">Sonríe suave, como si vieras algo que te gusta.</p>
+      </section>
+
+      <section class="camera-card" aria-label="Tu cámara">
+        <div class="card-kicker">Tu espejo</div>
+        <div class="video-wrap" id="videoWrap">
+          <video id="video" autoplay playsinline muted></video>
+          <canvas id="overlay" aria-hidden="true"></canvas>
+          <div class="video-placeholder" id="videoPlaceholder">
+            <p>La cámara es opcional.</p>
+            <p class="small">Si la enciendes, la imagen se queda solo en tu dispositivo. Nada se guarda ni se envía.</p>
+          </div>
+        </div>
+        <div class="detect-row">
+          <div class="detect-label">Lo que veo:</div>
+          <div class="detect-value" id="detectValue">cámara apagada</div>
+        </div>
+        <div class="meter" aria-hidden="true"><div class="meter-fill" id="meterFill"></div></div>
+        <p class="privacy-note">Privacidad: la cámara funciona aquí mismo en tu navegador. No se graba ni se sube nada.</p>
+      </section>
+    </div>
+
+    <div class="actions">
+      <button class="btn main" id="tryBtn">Lo intenté</button>
+      <button class="btn secondary" id="hintBtn">Dame una pista</button>
+    </div>
+
+    <div class="feedback" id="feedback" aria-live="polite">Cuando quieras, enciende la cámara o solo imita la emoción y pulsa "Lo intenté".</div>
+  </main>
+
+  <script>
+    window.ND_GAME = {
+      id: 'mimica-emociones',
+      title: 'Mímica Mágica',
+      goal: 'Mira una emoción y practica hacerla con tu cara. Puedes usar la cámara o hacerlo sin cámara.',
+      steps: [
+        'Mira la emoción que muestra el slime.',
+        'Prueba imitarla con tu cara, a tu ritmo.',
+        'Si quieres, enciende la cámara (es opcional y privada). Pulsa "Lo intenté" cuando estés listo.'
+      ],
+      controls: 'Botones en pantalla. Teclas: Enter/Espacio = "Lo intenté", S = siguiente, P = pausa, C = cámara.',
+      tips: 'No hay respuesta mala. No tienes que mirar fijo a la cámara. Puedes parar cuando quieras.'
+    };
+  </script>
+  <script src="../shared/slime-rewards.js"></script>
+  <script src="../shared/game-shell.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
