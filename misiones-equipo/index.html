@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Misiones en Equipo — NeuroDivertidos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+  <h1>Misiones en Equipo</h1>
+  <p class="sub">Dos jugadores, una meta. Uno ayuda, el otro avanza. Se turnan y cooperan.</p>
+  <div class="topbar">
+    <div class="pill">Misión: <span id="roundNum">1</span>/<span id="roundTotal">5</span></div>
+    <div class="pill">Logros: <span id="scoreNum">0</span></div>
+  </div>
+  <div class="controls">
+    <button class="btn secondary" id="calmBtn" aria-pressed="true">Calma: ON</button>
+    <button class="btn secondary" id="pauseBtn" aria-pressed="false">Pausa</button>
+    <button class="btn secondary" id="voiceBtn" aria-pressed="false">Voz: OFF</button>
+    <button class="btn secondary" id="resetBtn">Reiniciar</button>
+  </div>
+  <div class="board" id="board" aria-label="Tablero de misión"></div>
+  <div class="pad">
+    <div class="pad-group">
+      <div class="pad-title">Jugador 1 (puerta)</div>
+      <button class="btn main pad-btn" id="p1Btn">Mantener puerta</button>
+      <div class="pad-hint">Tecla A / sostener botón</div>
+    </div>
+    <div class="pad-group">
+      <div class="pad-title">Jugador 2 (mover)</div>
+      <div class="arrows">
+        <button class="btn secondary pad-btn" id="leftBtn">◀</button>
+        <button class="btn secondary pad-btn" id="upBtn">▲</button>
+        <button class="btn secondary pad-btn" id="downBtn">▼</button>
+        <button class="btn secondary pad-btn" id="rightBtn">▶</button>
+      </div>
+      <div class="pad-hint">Flechas / botones</div>
+    </div>
+  </div>
+  <div class="feedback" id="feedback" aria-live="polite">Jugador 1 abre la puerta. Jugador 2 llega a la estrella.</div>
+</main>
+<script>window.ND_GAME={id:'misiones-equipo',title:'Misiones en Equipo',goal:'Cooperar: un jugador abre la puerta y el otro llega a la meta.',steps:['Jugador 1 sostiene la puerta (tecla A o botón).','Jugador 2 se mueve con flechas/botones hasta la estrella.','Trabajen juntos para completar la misión.'],controls:'Jugador 1: A o botón sostener. Jugador 2: flechas o botones. P pausa.',tips:'Hablen y planeen juntos. No hay prisa.'};</script>
+<script src="../shared/slime-rewards.js"></script><script src="../shared/game-shell.js"></script><script src="app.js"></script>
+</body></html>
