@@ -17,8 +17,8 @@ button,.btn,.control-btn,.lang-btn,.reward-btn,.settings-btn{font-family:'Nunito
 .px-icon.sm{width:24px;height:24px;}
 .px-icon.lg{width:64px;height:64px;}
 .px-icon.xl{width:80px;height:80px;}
-.game-card .icon img.px-icon{width:56px;height:56px;image-rendering:pixelated;}
-.game-card .icon{display:flex;align-items:center;justify-content:center;min-height:64px;}
+.game-card .icon img.px-icon{width:64px;height:64px;image-rendering:pixelated;image-rendering:crisp-edges;filter:drop-shadow(0 4px 0 rgba(0,0,0,.25));}
+.game-card .icon{display:flex;align-items:center;justify-content:center;min-height:72px;margin-bottom:.5rem;}
 /* calmer interactions */
 a,button,.game-card{transition:transform .18s ease, box-shadow .18s ease, background-color .18s ease, border-color .18s ease !important;}
 @media (prefers-reduced-motion: reduce){
