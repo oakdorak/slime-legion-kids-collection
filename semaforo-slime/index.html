@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Semáforo del Slime — NeuroDivertidos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../shared/pixel-ui.css">
+</head>
+<body>
+  <main class="app">
+    <h1>🚦 Semáforo del Slime</h1>
+    <p class="sub">Elige el monstruito que se parece a cómo te sientes. No hay respuestas malas. A tu ritmo.</p>
+
+    <div class="topbar">
+      <div class="pill">Ronda: <span id="roundNum">1</span>/<span id="roundTotal">8</span></div>
+      <div class="pill">Modo: <span id="modeLabel">Calma</span></div>
+    </div>
+    <div class="controls">
+      <button class="btn secondary" id="calmBtn" aria-pressed="true">🫧 Calma: ON</button>
+      <button class="btn secondary" id="pauseBtn" aria-pressed="false">⏸ Pausa</button>
+      <button class="btn secondary" id="audioBtn" aria-pressed="false">🔇 Audio: OFF</button>
+      <button class="btn secondary" id="resetBtn">🔄 Reiniciar</button>
+    </div>
+
+    <div class="board">
+      <section class="scene-card">
+        <div class="card-kicker" id="sceneKicker">Practica en calma</div>
+        <div class="scene-text" id="sceneText">Imagina esta situación...</div>
+        <p class="scene-prompt" id="scenePrompt">¿Qué monstruito se parece a cómo se sentiría tu cuerpo?</p>
+      </section>
+
+      <section class="choices-card">
+        <div class="monster-row" id="monsterRow">
+          <button class="monster-btn" data-state="alto" onclick="pick('alto')">
+            <div class="monster-face kiki" aria-hidden="true">
+              <svg viewBox="0 0 80 80" width="76" height="76" xmlns="http://www.w3.org/2000/svg">
+                <polygon points="40,8 50,28 72,28 54,42 62,64 40,50 18,64 26,42 8,28 30,28" fill="#f2c49a" stroke="#d98a5a" stroke-width="2"/>
+                <circle cx="33" cy="38" r="3" fill="#5a3a2a"/><circle cx="47" cy="38" r="3" fill="#5a3a2a"/>
+                <path d="M34 50 L40 46 L46 50" fill="none" stroke="#5a3a2a" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="monster-name">Kiki</div>
+            <div class="monster-desc">mucha energía · intenso</div>
+          </button>
+          <button class="monster-btn" data-state="medio" onclick="pick('medio')">
+            <div class="monster-face medio" aria-hidden="true">
+              <svg viewBox="0 0 80 80" width="76" height="76" xmlns="http://www.w3.org/2000/svg">
+                <rect x="14" y="14" width="52" height="52" rx="16" fill="#e8e2c8" stroke="#b8ad7a" stroke-width="2"/>
+                <circle cx="32" cy="36" r="3" fill="#5a5640"/><circle cx="48" cy="36" r="3" fill="#5a5640"/>
+                <line x1="34" y1="50" x2="46" y2="50" stroke="#5a5640" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="monster-name">Medi</div>
+            <div class="monster-desc">en medio · cambiante</div>
+          </button>
+          <button class="monster-btn" data-state="calma" onclick="pick('calma')">
+            <div class="monster-face bouba" aria-hidden="true">
+              <svg viewBox="0 0 80 80" width="76" height="76" xmlns="http://www.w3.org/2000/svg">
+                <path d="M40 12 C58 12 68 26 68 42 C68 60 56 68 40 68 C24 68 12 60 12 42 C12 26 22 12 40 12 Z" fill="#c9ddcf" stroke="#7fa68e" stroke-width="2"/>
+                <circle cx="32" cy="38" r="3" fill="#3f5a4a"/><circle cx="48" cy="38" r="3" fill="#3f5a4a"/>
+                <path d="M34 48 Q40 54 46 48" fill="none" stroke="#3f5a4a" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="monster-name">Bouba</div>
+            <div class="monster-desc">calma · suave · tranquilo</div>
+          </button>
+        </div>
+
+        <div class="result-card" id="resultCard" aria-live="polite">
+          <p class="result-text" id="resultText">Toca un monstruito para decir cómo se siente.</p>
+          <p class="result-help" id="resultHelp"></p>
+        </div>
+
+        <div class="actions">
+          <button class="btn main" id="nextBtn" onclick="nextRound()">Siguiente</button>
+          <button class="btn secondary" id="checkBtn" onclick="showNow()">¿Cómo estoy ahora?</button>
+        </div>
+      </section>
+    </div>
+
+    <p class="privacy-note">Esto es una práctica de calma. No hay respuestas buenas o malas. Si sientes algo grande, está bien pedir ayuda.</p>
+  </main>
+
+  <script>
+    window.ND_GAME = {
+      id: 'semaforo-slime',
+      title: 'Semáforo del Slime',
+      name: 'Semáforo del Slime',
+      goal: 'Practicar reconocer cómo se siente tu cuerpo con monstruitos (Kiki, Medi, Bouba). Sin puntaje, sin respuestas malas.',
+      steps: [
+        'Lee la situación o piensa en cómo estás ahora.',
+        'Elige el monstruito que se parece: Kiki (mucha energía), Medi (en medio) o Bouba (calma).',
+        'Escucha la idea de ayuda. Puedes pasar a la siguiente cuando quieras.'
+      ],
+      controls: 'Toca un monstruito (o teclas 1, 2, 3). Enter/Espacio para siguiente. P pausa.',
+      tips: 'No hay respuestas malas. Si no sabes, también está bien. Puedes pausar cuando quieras.'
+    };
+  </script>
+  <script src="../shared/slime-rewards.js"></script>
+  <script src="../shared/game-shell.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
